@@ -56,15 +56,18 @@ function storedTutorLanguage(): TranslationLanguage | null {
  */
 export default function SpeakPage({
     lessonId,
+    userId,
     words,
     phrases,
 }: {
     lessonId: string;
+    /** The signed-in account, from the server (see ProgressGate). */
+    userId: string;
     words?: string;
     phrases?: string;
 }) {
     return (
-        <ProgressGate>
+        <ProgressGate userId={userId}>
             <SpeakScreen lessonId={lessonId} words={words} phrases={phrases} />
         </ProgressGate>
     );

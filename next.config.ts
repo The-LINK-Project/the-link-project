@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
     // (e.g. drizzle-orm) that aren't installed; keeping it external stops
     // webpack from trying to resolve them at build time
     serverExternalPackages: ["mongoose", "rate-limiter-flexible"],
+    images: {
+        // AVIF is about a quarter smaller than WebP for photos; browsers
+        // without it still get WebP
+        formats: ["image/avif", "image/webp"],
+        // Resized images are kept for 31 days, by the CDN and the browser,
+        // instead of being checked again on every visit. So a picture that
+        // changes needs a new file name, or visitors keep the old one.
+        minimumCacheTTL: 2678400,
+    },
     // Lesson recordings are named after what they say, so a file never
     // changes: a phone keeps it for good instead of asking again each play.
     async headers() {

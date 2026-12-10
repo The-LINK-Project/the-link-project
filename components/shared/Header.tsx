@@ -3,18 +3,13 @@ import React from "react";
 import Image from "next/image";
 import NavItems from "./NavItems";
 import { MenuIcon } from "lucide-react";
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuTrigger,
-    DropdownMenuItem,
-} from "../ui/dropdown-menu";
 import { navLinks } from "../../constants";
 import { Link } from "@/i18n/navigation";
 import { Button } from "../ui/button";
 import { UserButton, useAuth } from "@clerk/nextjs";
 import { SignedOut } from "@clerk/clerk-react";
 import LocaleSwitcher from "./LocaleSwitcher";
+import { HeaderMenu, headerMenuEntry } from "./HeaderMenu";
 
 // The header's controls are small to look at, but a thumb needs about 44px:
 // each reaches further than it is drawn, so the header looks and lays out the
@@ -44,15 +39,19 @@ const Header = () => {
                     height={32}
                     className="w-6 h-6 sm:w-8 sm:h-8"
                 />
-                <h1 className="font-semibold text-sm sm:text-lg">
-                    <span className="sm:hidden">LINK</span>
-                    <span className="hidden sm:inline">The LINK Project</span>
+                {/* The short name on phones, and where the full menu first
+                    shows and needs the room (lg to xl) */}
+                <h1 className="font-semibold text-sm sm:text-lg whitespace-nowrap">
+                    <span className="sm:hidden lg:inline xl:hidden">LINK</span>
+                    <span className="hidden sm:inline lg:hidden xl:inline">
+                        The LINK Project
+                    </span>
                 </h1>
             </Link>
             
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex flex-row justify-center items-center gap-6 lg:gap-10">
-                <NavItems className="hidden md:block" />
+            {/* Desktop Navigation: from lg, as the links no longer fit a tablet */}
+            <div className="hidden lg:flex flex-row justify-center items-center gap-5 xl:gap-8">
+                <NavItems />
                 <LocaleSwitcher />
                 <UserButton appearance={userButtonReach} />
                 <SignedOut>
@@ -68,7 +67,7 @@ const Header = () => {
             </div>
 
             {/* Mobile Navigation */}
-            <div className="flex md:hidden items-center gap-2">
+            <div className="flex lg:hidden items-center gap-2">
                 <LocaleSwitcher />
                 <UserButton appearance={userButtonReach} />
                 <SignedOut>
@@ -81,24 +80,27 @@ const Header = () => {
                         </Button>
                     </div>
                 </SignedOut>
-                <DropdownMenu>
-                    {/* Its reach stops where the avatar's begins, and runs on to the screen's edge. */}
-                    <DropdownMenuTrigger
-                        className={`ml-2 ${REACH} after:-inset-y-3 after:-left-2 after:-right-4`}
-                        aria-label="Menu"
-                    >
-                        <MenuIcon className="w-5 h-5" />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-48">
-                        {filteredLinks.map((navLink) => (
-                            <DropdownMenuItem key={navLink.name} asChild>
-                                <Link href={navLink.route} className="w-full">
-                                    {navLink.name}
-                                </Link>
-                            </DropdownMenuItem>
-                        ))}
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                {/* Its reach stops where the avatar's begins, and runs on to the screen's edge. */}
+                <HeaderMenu
+                    label="Menu"
+                    buttonClassName={`ml-2 flex ${REACH} after:-inset-y-3 after:-left-2 after:-right-4`}
+                    panelClassName="w-48"
+                    button={() => <MenuIcon className="w-5 h-5" />}
+                >
+                    {(close) =>
+                        filteredLinks.map((navLink) => (
+                            <Link
+                                key={navLink.name}
+                                href={navLink.route}
+                                data-menu-entry
+                                onClick={close}
+                                className={headerMenuEntry}
+                            >
+                                {navLink.name}
+                            </Link>
+                        ))
+                    }
+                </HeaderMenu>
             </div>
         </div>
     );

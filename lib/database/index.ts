@@ -27,22 +27,30 @@ export const connectToDatabase = async () => {
                 serverSelectionTimeoutMS: 10000,
                 // bufferCommands: false,
             })
-            .then(async (conn) => {
+            .then((conn) => {
                 console.log("Connected to database");
 
-                // Once per cold start, so the indexes can't quietly come back.
-                // Best effort: a failure here must not take the site down
-                try {
-                    const dropped = await dropUserUniqueIndexes(
-                        conn.connection.db!.collection("users"),
-                        { apply: true },
-                    );
-                    if (dropped.length > 0) {
-                        console.log(`Dropped stale user indexes: ${dropped}`);
-                    }
-                } catch (error) {
-                    console.error("Couldn't check user indexes:", error);
-                }
+                // Once per cold start, so the indexes can't quietly come back
+                // (an old branch run against this database builds them again,
+                // which is why the migration script alone isn't enough).
+                // Not waited for: listing the indexes is a round trip to the
+                // database that every cold start's first request used to sit
+                // behind, for indexes that are almost never there. Kept on the
+                // cache so a test can wait for it. Best effort: a failure here
+                // must not take the site down
+                cached.indexCheck = dropUserUniqueIndexes(
+                    conn.connection.db!.collection("users"),
+                    { apply: true },
+                ).then(
+                    (dropped) => {
+                        if (dropped.length > 0) {
+                            console.log(`Dropped stale user indexes: ${dropped}`);
+                        }
+                    },
+                    (error) => {
+                        console.error("Couldn't check user indexes:", error);
+                    },
+                );
 
                 return conn;
             });

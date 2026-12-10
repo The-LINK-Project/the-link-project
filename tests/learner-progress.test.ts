@@ -66,6 +66,20 @@ describe("saveLearnerProgress", () => {
         expect((await getLearnerProgress()).lessons).toEqual({});
     });
 
+    it("refuses a browser holding somebody else's progress", async () => {
+        // A page drawn for A loads A's progress before Clerk's script says who
+        // is signed in; by then B may have signed in on this browser
+        const mine = { lessons: { "mrt-basics": lesson(new Date().toISOString()) } };
+        clerk.signedInAs = "user_B";
+        await expect(getLearnerProgress("user_A")).rejects.toThrow("Signed in as somebody else");
+        await expect(saveLearnerProgress(mine, "user_A")).rejects.toThrow("Signed in as somebody else");
+        expect((await getLearnerProgress("user_B")).lessons).toEqual({});
+
+        clerk.signedInAs = "user_A";
+        await saveLearnerProgress(mine, "user_A");
+        expect(Object.keys((await getLearnerProgress("user_A")).lessons)).toEqual(["mrt-basics"]);
+    });
+
     it("refuses a signed-out caller", async () => {
         clerk.signedInAs = null;
         await expect(saveLearnerProgress({ lessons: {} })).rejects.toThrow(

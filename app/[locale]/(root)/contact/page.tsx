@@ -1,7 +1,13 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
 import ContactForm from "@/components/contact/ContactForm";
+import { setRequestLocale } from "next-intl/server";
 
-export default function ContactPage() {
+export default function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+    // Tells next-intl the locale up front, so the page can be built ahead of
+    // time and served from the CDN instead of rendered on every request
+    const { locale } = use(params);
+    setRequestLocale(locale);
     const t = useTranslations("contactUs");
 
     return (

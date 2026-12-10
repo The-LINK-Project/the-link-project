@@ -23,13 +23,18 @@ let again = false;
 async function syncOnce(): Promise<void> {
     // A shared phone or computer can change hands mid-sync. What the server sent
     // belongs to whoever was signed in when it was asked for, and must not be
-    // folded into the next person's progress.
+    // folded into the next person's progress. The server is told whose
+    // progress this is as well: a page loads it on the server's word before
+    // Clerk's script has said who is signed in (ProgressGate), and the session
+    // may have changed hands since the page was drawn.
     const owner = progressOwner();
-    const remote = readProgress(await getLearnerProgress());
+    // Nobody's progress is loaded (signed out): there is nothing to copy.
+    if (owner === null) return;
+    const remote = readProgress(await getLearnerProgress(owner));
     if (progressOwner() !== owner) return;
     const browserKnowsMore = mergeRemoteProgress(remote);
     if (!browserKnowsMore) return;
-    const saved = await saveLearnerProgress(getProgressData().progress);
+    const saved = await saveLearnerProgress(getProgressData().progress, owner);
     if (progressOwner() !== owner) return;
     mergeRemoteProgress(readProgress(saved));
 }

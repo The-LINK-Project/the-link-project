@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 // middleware.ts with the real next-intl middleware; only Clerk's session is
 // faked. Paths are sent percent-encoded, exactly as a browser would.
 
-const clerk = vi.hoisted(() => ({ signedInAs: null as string | null }));
+const clerk = vi.hoisted(() => ({ signedInAs: null as string | null, calls: 0 }));
 
 vi.mock("@clerk/nextjs/server", () => ({
     clerkMiddleware:
@@ -14,8 +14,10 @@ vi.mock("@clerk/nextjs/server", () => ({
                 req: NextRequest,
             ) => unknown,
         ) =>
-        (req: NextRequest) =>
-            handler(async () => ({ userId: clerk.signedInAs }), req),
+        (req: NextRequest) => {
+            clerk.calls++;
+            return handler(async () => ({ userId: clerk.signedInAs }), req);
+        },
 }));
 
 const { default: middleware } = await import("@/middleware");
@@ -141,10 +143,12 @@ describe("middleware guard", () => {
         "/",
         "/about",
         "/contact",
+        "/outreach",
         "/privacy",
         "/sign-in",
         "/bn",
         "/bn/about",
+        "/bn/outreach",
     ])("lets anyone see %s", async (path) => {
         const { status, location } = await visit(path);
         if (isRedirect(status)) {
@@ -163,4 +167,39 @@ describe("middleware guard", () => {
             }
         },
     );
+});
+
+describe("Clerk on public pages", () => {
+    async function clerkRan(path: string, method = "GET") {
+        clerk.calls = 0;
+        clerk.signedInAs = "user_A";
+        await (middleware as any)(new NextRequest(ORIGIN + path, { method }));
+        return clerk.calls > 0;
+    }
+
+    // Reading these never needs the session, so Clerk is left out of it
+    it.each(["/", "/bn", "/about", "/en/outreach", "/ta/privacy", "/contact"])(
+        "serves %s without Clerk",
+        async (path) => {
+            expect(await clerkRan(path)).toBe(false);
+        },
+    );
+
+    it.each(["/start", "/sign-in", "/dashboard", "/admin", "/bn/admin", "/delete-account", "/api/tutor/session"])(
+        "still runs Clerk for %s",
+        async (path) => {
+            expect(await clerkRan(path)).toBe(true);
+        },
+    );
+
+    // A server action posts to the page's own address and may call auth()
+    it("still runs Clerk for a post to a public page", async () => {
+        expect(await clerkRan("/", "POST")).toBe(true);
+        expect(await clerkRan("/contact", "POST")).toBe(true);
+    });
+
+    // Judged on the page really served, like the sign-in check
+    it("does not treat a disguised admin path as public", async () => {
+        expect(await clerkRan("/about/%252e%252e/admin")).toBe(true);
+    });
 });

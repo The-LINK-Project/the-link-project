@@ -5,6 +5,7 @@
 import mongoose from "mongoose";
 import { connectToDatabase } from "@/lib/database";
 import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 import { clerkClient } from "@clerk/nextjs/server";
 import { isClerkAPIResponseError } from "@clerk/nextjs/errors";
 
@@ -173,6 +174,55 @@ export async function upsertUserByClerkId(
     }
 
     return JSON.parse(JSON.stringify(user));
+}
+
+/**
+ * The signed-in user's row, made if this is their first visit. Behind
+ * ensureUser(), and called by itself from after() on the dashboard, where the
+ * session can no longer be read, so it takes the Clerk ID from its caller.
+ * Never export this from a "use server" file: the caller vouches for the ID.
+ */
+export async function ensureUserRow(clerkUserId: string) {
+    await connectToDatabase();
+
+    // Fast path: existing user — a single indexed Mongo query, no Clerk REST
+    // calls. A row without a username was made while Clerk couldn't be
+    // reached, so until it's filled in, each visit asks Clerk again
+    const knownUser = await User.findOne({ clerkId: clerkUserId });
+
+    if (knownUser?.username) {
+        return JSON.parse(JSON.stringify(knownUser));
+    }
+
+    // First visit, and the webhook hasn't made the row yet (or its delivery
+    // failed). The profile is nice to have, not needed — every caller only
+    // uses the row's _id — so a Clerk API hiccup makes a bare row, not an
+    // error page
+    let profile: Partial<UserProfile> | null;
+    let fromClerk = true;
+    try {
+        profile = await fetchClerkProfile(clerkUserId);
+    } catch (error) {
+        unstable_rethrow(error);
+        console.error(`Couldn't load Clerk profile for ${clerkUserId}:`, error);
+        if (knownUser) return JSON.parse(JSON.stringify(knownUser));
+        profile = {};
+        fromClerk = false;
+    }
+
+    // Deleted in Clerk while its session token is still good (up to a
+    // minute): a row now would bring back data user.deleted removed
+    const user = profile
+        ? await upsertUserByClerkId(clerkUserId, profile, {
+              overwrite: fromClerk,
+          })
+        : null;
+
+    if (!user) {
+        throw new Error("Not authenticated");
+    }
+
+    return user;
 }
 
 export async function createUser(clerkId: string, profile: UserProfile) {

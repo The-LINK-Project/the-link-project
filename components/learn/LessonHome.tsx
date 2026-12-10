@@ -19,9 +19,9 @@ import { text } from "./ui";
  * The learner's map: what they left unfinished, what is done, and what to take
  * next. The same screen as the mobile app's Home tab.
  */
-export default function LessonHome() {
+export default function LessonHome({ userId }: { userId: string }) {
     return (
-        <ProgressGate>
+        <ProgressGate userId={userId}>
             <LessonHomeContent />
         </ProgressGate>
     );

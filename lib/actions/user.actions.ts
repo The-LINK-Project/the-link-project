@@ -5,13 +5,8 @@ import { connectToDatabase } from "@/lib/database";
 import User from "@/lib/database/models/user.model";
 import { auth } from "@clerk/nextjs/server";
 import { cache } from "react";
-import { unstable_rethrow } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
-import {
-    fetchClerkProfile,
-    upsertUserByClerkId,
-    type UserProfile,
-} from "@/lib/userSync";
+import { ensureUserRow } from "@/lib/userSync";
 
 // Webhook-driven create/update/delete live in lib/userSync.ts — they must not
 // be server actions, since actions are public endpoints and the webhook has
@@ -19,6 +14,9 @@ import {
 
 // Memoized per request via React cache(): repeated ensureUser()/getCurrentUser()
 // calls within a single render or server action resolve the user only once.
+// The work itself is in lib/userSync.ts, which takes the Clerk ID as an
+// argument: exported from here it would be a public endpoint making rows for
+// any ID a caller chose.
 const resolveUser = cache(async () => {
     const { userId: clerkUserId } = await auth();
 
@@ -26,46 +24,7 @@ const resolveUser = cache(async () => {
         throw new Error("Not authenticated");
     }
 
-    await connectToDatabase();
-
-    // Fast path: existing user — a single indexed Mongo query, no Clerk REST
-    // calls. A row without a username was made while Clerk couldn't be
-    // reached, so until it's filled in, each visit asks Clerk again
-    const knownUser = await User.findOne({ clerkId: clerkUserId });
-
-    if (knownUser?.username) {
-        return JSON.parse(JSON.stringify(knownUser));
-    }
-
-    // First visit, and the webhook hasn't made the row yet (or its delivery
-    // failed). The profile is nice to have, not needed — every caller only
-    // uses the row's _id — so a Clerk API hiccup makes a bare row, not an
-    // error page
-    let profile: Partial<UserProfile> | null;
-    let fromClerk = true;
-    try {
-        profile = await fetchClerkProfile(clerkUserId);
-    } catch (error) {
-        unstable_rethrow(error);
-        console.error(`Couldn't load Clerk profile for ${clerkUserId}:`, error);
-        if (knownUser) return JSON.parse(JSON.stringify(knownUser));
-        profile = {};
-        fromClerk = false;
-    }
-
-    // Deleted in Clerk while its session token is still good (up to a
-    // minute): a row now would bring back data user.deleted removed
-    const user = profile
-        ? await upsertUserByClerkId(clerkUserId, profile, {
-              overwrite: fromClerk,
-          })
-        : null;
-
-    if (!user) {
-        throw new Error("Not authenticated");
-    }
-
-    return user;
+    return ensureUserRow(clerkUserId);
 });
 
 export async function ensureUser() {

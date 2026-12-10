@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { use, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
     title: "Privacy Policy | The LINK Project app",
@@ -46,7 +47,11 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
     );
 }
 
-export default function PrivacyPage() {
+export default function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
+    // Tells next-intl the locale up front, so the page can be built ahead of
+    // time and served from the CDN instead of rendered on every request
+    const { locale } = use(params);
+    setRequestLocale(locale);
     return (
         <main className="mx-auto max-w-[720px] px-4 pb-16 pt-8 text-[17px] leading-[1.65] text-[#1c1c1c] [&_a]:text-[#1a5fb4] [&_a]:underline [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-4 [&_ul]:list-disc [&_ul]:pl-6">
             <h1 className="mb-2 text-[1.9rem] font-bold leading-[1.25]">

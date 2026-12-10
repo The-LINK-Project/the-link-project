@@ -1,6 +1,6 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import createMiddleware from "next-intl/middleware";
-import { NextRequest, NextResponse } from "next/server";
+import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 
 // Create the intl middleware
@@ -16,6 +16,7 @@ const publicRoutePatterns = [
     /^\/sign-up(\/.*)?$/,
     /^\/contact$/,
     /^\/about$/,
+    /^\/outreach$/,
     /^\/privacy$/,
     // Sends on to sign-up or the dashboard itself (app/[locale]/(root)/start).
     /^\/start$/,
@@ -27,19 +28,29 @@ const isPublicPath = (path: string) =>
 const isAdminPath = (path: string) =>
     path === "/admin" || path.startsWith("/admin/");
 
-export default clerkMiddleware(async (auth, req: NextRequest) => {
-    const { pathname } = req.nextUrl;
+// Pages anyone can read that never ask the server who is signed in (the header
+// finds out in the browser). Opening one skips Clerk's middleware altogether:
+// it checks the session on every request it sees, and for a signed-in visitor
+// whose short-lived token has run out that means two extra redirects through
+// Clerk before the page even starts. Sign-in, sign-up, /start and
+// delete-account keep Clerk, as do form posts and server actions (they post to
+// the page's own address and may call auth()).
+const clerkFreePatterns = [/^\/$/, /^\/about$/, /^\/contact$/, /^\/outreach$/, /^\/privacy$/];
 
-    // Skip API routes and Next.js internals. Static assets are excluded by the
-    // matcher below — never short-circuit on a bare "." here, since a dot can
-    // be injected into any dynamic segment (e.g. /en/learn/1./quiz).
-    if (
-        pathname.startsWith("/api/") ||
-        pathname.startsWith("/_next/") ||
-        pathname.startsWith("/_vercel/")
-    ) {
-        return NextResponse.next();
-    }
+const isClerkFreePath = (path: string) =>
+    clerkFreePatterns.some((pattern) => pattern.test(path));
+
+type Routed =
+    | { response: NextResponse }
+    | { response?: undefined; intlResponse: NextResponse | undefined; locale: string; normalizedPath: string };
+
+/**
+ * Runs the locale handling and works out which page will really be served.
+ * Returns a response when it is a redirect (already checked to stay on this
+ * site), otherwise the served page's locale and its locale-stripped path.
+ */
+function route(req: NextRequest): Routed {
+    const { pathname } = req.nextUrl;
 
     // Handle internationalization first
     const intlResponse = intlMiddleware(req);
@@ -50,9 +61,9 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
         // site. Only ever send people somewhere on this one
         const location = intlResponse.headers.get("location");
         if (location && new URL(location, req.url).origin !== req.nextUrl.origin) {
-            return NextResponse.redirect(new URL("/", req.url));
+            return { response: NextResponse.redirect(new URL("/", req.url)) };
         }
-        return intlResponse;
+        return { response: intlResponse };
     }
 
     // Guard the page that will actually be served, not the path as typed.
@@ -77,6 +88,23 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
             : servedPath;
 
     const normalizedPath = pathForMatching || "/";
+    return { intlResponse, locale, normalizedPath };
+}
+
+// API routes and Next.js internals. Static assets are excluded by the matcher
+// below — never short-circuit on a bare "." here, since a dot can be injected
+// into any dynamic segment (e.g. /en/learn/1./quiz).
+const isInternalPath = (pathname: string) =>
+    pathname.startsWith("/api/") || pathname.startsWith("/_next/") || pathname.startsWith("/_vercel/");
+
+const withClerk = clerkMiddleware(async (auth, req: NextRequest) => {
+    if (isInternalPath(req.nextUrl.pathname)) {
+        return NextResponse.next();
+    }
+
+    const routed = route(req);
+    if (routed.response) return routed.response;
+    const { intlResponse, locale, normalizedPath } = routed;
 
     // Signing in brings the learner back to the page they were opening (a
     // survey link from a workshop QR code, a lesson), not the home page. It is
@@ -109,6 +137,18 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
     // Return the intl response or continue
     return intlResponse || NextResponse.next();
 });
+
+export default function middleware(req: NextRequest, event: NextFetchEvent) {
+    const isRead = req.method === "GET" || req.method === "HEAD";
+    if (isRead && !isInternalPath(req.nextUrl.pathname)) {
+        const routed = route(req);
+        if (routed.response) return routed.response;
+        if (isClerkFreePath(routed.normalizedPath)) {
+            return routed.intlResponse || NextResponse.next();
+        }
+    }
+    return withClerk(req, event);
+}
 
 export const config = {
     matcher: [

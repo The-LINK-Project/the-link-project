@@ -1,9 +1,14 @@
-import React from "react";
+import React, { use } from "react";
 import Image from "next/image";
 import { aboutUsInformation } from "@/constants";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 
-export default function AboutPage() {
+export default function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+    // Tells next-intl the locale up front, so the page can be built ahead of
+    // time and served from the CDN instead of rendered on every request
+    const { locale } = use(params);
+    setRequestLocale(locale);
     const t = useTranslations("aboutUs");
     return (
         <div className="min-h-screen px-5 pb-24 pt-20 font-body text-ink">

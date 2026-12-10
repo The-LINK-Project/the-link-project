@@ -1,16 +1,10 @@
 'use client';
 
-import { useState } from 'react';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
-import { Button } from '@/components/ui/button';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { buttonVariants } from '@/components/ui/button';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { HeaderMenu, headerMenuEntry } from './HeaderMenu';
 
 const LOCALES = [
     { value: 'en', label: 'EN' },
@@ -22,7 +16,6 @@ const LOCALES = [
 ];
 
 export default function LocaleSwitcher() {
-    const [open, setOpen] = useState(false);
     const locale = useLocale();
     const router = useRouter();
     const pathname = usePathname();
@@ -40,36 +33,40 @@ export default function LocaleSwitcher() {
         LOCALES.find((item) => item.value === locale)?.label ?? locale.toUpperCase();
 
     return (
-        <DropdownMenu open={open} onOpenChange={setOpen} modal={false}>
-            <DropdownMenuTrigger asChild>
-                <Button
-                    variant="outline"
-                    size="sm"
-                    // Reaches past its edges to a thumb-sized 44px (see Header).
-                    className="relative px-2 py-1 text-xs sm:text-sm gap-1 rounded-md border-gray-300/80 after:absolute after:-inset-x-1.5 after:-inset-y-2 after:content-['']"
-                >
+        <HeaderMenu
+            label={`Language: ${currentLabel}`}
+            // Reaches past its edges to a thumb-sized 44px (see Header).
+            buttonClassName={buttonVariants({
+                variant: 'outline',
+                size: 'sm',
+                className:
+                    "relative px-2 py-1 text-xs sm:text-sm gap-1 rounded-md border-gray-300/80 after:absolute after:-inset-x-1.5 after:-inset-y-2 after:content-['']",
+            })}
+            panelClassName="w-20 rounded-md border-gray-300/80"
+            button={(open) => (
+                <>
                     {currentLabel}
-                    {open ? (
-                        <ChevronUp className="h-3 w-3" />
-                    ) : (
-                        <ChevronDown className="h-3 w-3" />
-                    )}
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-                align="end"
-                className="min-w-0 w-20 rounded-md border-gray-300/80"
-            >
-                {LOCALES.map((item) => (
-                    <DropdownMenuItem
+                    {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                </>
+            )}
+        >
+            {(close) =>
+                LOCALES.map((item) => (
+                    <button
                         key={item.value}
-                        onClick={() => switchLocale(item.value)}
-                        className="px-2"
+                        type="button"
+                        data-menu-entry
+                        aria-current={item.value === locale ? 'true' : undefined}
+                        onClick={() => {
+                            close();
+                            switchLocale(item.value);
+                        }}
+                        className={headerMenuEntry}
                     >
                         {item.label}
-                    </DropdownMenuItem>
-                ))}
-            </DropdownMenuContent>
-        </DropdownMenu>
+                    </button>
+                ))
+            }
+        </HeaderMenu>
     );
 }

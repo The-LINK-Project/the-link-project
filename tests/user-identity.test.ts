@@ -438,6 +438,8 @@ describe("drop-user-unique-indexes migration", () => {
         const logged = vi.spyOn(console, "log").mockImplementation(() => {});
 
         await connectToDatabase();
+        // The check runs beside the first requests rather than ahead of them
+        await (global as any).mongoose.indexCheck;
 
         const names = (await User.collection.indexes()).map(
             (index) => index.name,

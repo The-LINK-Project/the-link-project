@@ -12,6 +12,12 @@ export const navLinks = [
         route: "/about",
     },
     {
+        name: "Community Outreach",
+        // What the header shows on screens too narrow for the full name
+        shortName: "Outreach",
+        route: "/outreach",
+    },
+    {
         name: "Dashboard",
         route: "/dashboard",
     },

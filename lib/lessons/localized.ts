@@ -1,7 +1,7 @@
 import { useLocale } from "next-intl";
 
-import { isContentLanguage, LESSON_CONTENT_COPY } from "./contentCopy";
 import { isFirstLanguage, type FirstLanguage } from "./languages";
+import { lessonCopyRow } from "./lessonCopy";
 import type { LearnerLanguage, Localized } from "./types";
 
 /**
@@ -20,6 +20,10 @@ function isTranslated(language: string): language is Exclude<LearnerLanguage, "e
  * Anything still missing falls back to English rather than showing an empty
  * string.
  *
+ * The table is read through `lessonCopy.ts`. In the browser that holds only the
+ * rows the page was sent (`pageCopy.ts` picks them), which are all the page can
+ * ask for; on the server it holds every row.
+ *
  * Pure, and takes the language explicitly. Components should use
  * `useLessonLocalized` instead; this form is for grading and anything outside React.
  */
@@ -28,10 +32,9 @@ export function localized(value: Localized, language: string): string {
         const translated = value[language];
         if (translated) return translated;
     }
-    if (isContentLanguage(language)) {
-        const translated = LESSON_CONTENT_COPY[language][value.en];
-        if (translated) return translated;
-    }
+    // Only content languages have rows, so any other language finds none.
+    const translated = lessonCopyRow(language, value.en);
+    if (translated) return translated;
     return value.en;
 }
 
@@ -46,7 +49,7 @@ export function localized(value: Localized, language: string): string {
 export function hasTranslation(value: Localized, language: string): boolean {
     // English is the fallback, so it is never a translation of itself.
     if (isTranslated(language)) return Boolean(value[language]);
-    return isContentLanguage(language) && Boolean(LESSON_CONTENT_COPY[language][value.en]);
+    return Boolean(lessonCopyRow(language, value.en));
 }
 
 /**

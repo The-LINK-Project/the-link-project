@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Open_Sans, Schibsted_Grotesk, Nunito_Sans } from "next/font/google";
+import { Schibsted_Grotesk, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/shared/Header";
 import { Analytics } from "@vercel/analytics/react";
@@ -15,11 +15,6 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-
-const openSans = Open_Sans({
-    variable: "--font-open-sans",
-    subsets: ["latin"],
-});
 
 // Landing page typography: Schibsted Grotesk for display headings and
 // Nunito Sans for body copy, exposed as CSS variables and consumed via the
@@ -88,7 +83,6 @@ const CLIENT_MESSAGE_NAMESPACES = [
     "lessoninput",
     "lessonmodal",
     "lessonnotstarted",
-    "objectives",
     "contactUs",
     "quizComplete",
     "quizIncomplete",
@@ -124,13 +118,22 @@ export default async function RootLayout({
     return (
         // Signing in or up from anywhere without a page to return to (the
         // header's buttons) leads to the dashboard rather than back to the home page
-        <ClerkProvider signInFallbackRedirectUrl="/dashboard" signUpFallbackRedirectUrl="/dashboard">
+        // clerkJSVersion: left out, Clerk asks for "the latest 5.x" and its
+        // server answers with an uncacheable redirect to the exact version, an
+        // extra round trip on every page load before sign-in works. Naming the
+        // exact version skips it, and that file is cached for a year. Raise it
+        // when upgrading @clerk/nextjs (the version @5 redirects to is the one).
+        <ClerkProvider
+            clerkJSVersion="5.128.3"
+            signInFallbackRedirectUrl="/dashboard"
+            signUpFallbackRedirectUrl="/dashboard"
+        >
             <html lang={locale}>
                 {/* The container classes live on a wrapper div, NOT on body:
                     dialog scroll-locking injects margin/padding styles onto
                     body, which fights mx-auto and squishes the whole page */}
                 <body
-                    className={`${openSans.variable} ${schibstedGrotesk.variable} ${nunitoSans.variable} antialiased`}
+                    className={`${schibstedGrotesk.variable} ${nunitoSans.variable} antialiased`}
                     suppressHydrationWarning={true}
                 >
                     <div className="container mx-auto max-w-7xl">

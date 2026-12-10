@@ -15,6 +15,12 @@ import {
     type SessionState,
 } from "@/lib/lessons/session";
 import type { Answer, Exercise, Lesson } from "@/lib/lessons/types";
+import { LESSON_CONTENT_COPY } from "@/lib/lessons/contentCopy";
+import { provideLessonCopy } from "@/lib/lessons/lessonCopy";
+
+// Every language's lesson copy, as the server has it, so the walks in Burmese
+// or Filipino get the translation exercises a learner reading them is given.
+provideLessonCopy(LESSON_CONTENT_COPY);
 
 // Random walks through every real lesson (lib/lessons/session.ts), checking
 // after each step what a learner relies on: there is always a way on, the bar

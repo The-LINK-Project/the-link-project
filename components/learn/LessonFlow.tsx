@@ -44,9 +44,9 @@ const SCREEN_READER = false;
  * reducer, and hands whatever exercise is current to the renderer. Any lesson
  * with any mix of exercise types plays through this same page.
  */
-export default function LessonPage({ lessonId }: { lessonId: string }) {
+export default function LessonPage({ lessonId, userId }: { lessonId: string; userId: string }) {
     return (
-        <ProgressGate>
+        <ProgressGate userId={userId}>
             <LessonFlow lessonId={lessonId} />
         </ProgressGate>
     );

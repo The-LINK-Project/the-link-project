@@ -47,6 +47,15 @@ function goalContent(
     return item && { target: item.term, meaning: item.meaning };
 }
 
+/**
+ * Every meaning a talk about this lesson can send the tutor as a goal's `ask`,
+ * whatever the run covered. The speak page sends these in every language, for
+ * whichever one the learner picks the tutor to speak (see `pageCopy.ts`).
+ */
+export function speakingMeanings(lesson: Lesson): Localized[] {
+    return (lesson.speaking?.goals ?? []).flatMap((goal) => goalContent(lesson, goal)?.meaning ?? []);
+}
+
 function wasTaught(goal: SpeakingGoal, run: PractisedRun): boolean {
     return goal.phraseId !== undefined
         ? run.phraseIds.includes(goal.phraseId)

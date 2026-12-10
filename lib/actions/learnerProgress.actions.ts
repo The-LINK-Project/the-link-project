@@ -89,9 +89,16 @@ function parseProgress(value: unknown, now: number = Date.now()): Progress {
     return { lessons };
 }
 
-async function signedInClerkId(): Promise<string> {
+/**
+ * `expected` is the account whose progress the browser holds, when it says.
+ * A page is drawn for one account and can still be syncing when somebody else
+ * signs in on the same browser; one person's lessons must not be stored as, or
+ * shown as, the other's.
+ */
+async function signedInClerkId(expected?: unknown): Promise<string> {
     const { userId } = await auth();
     if (!userId) throw new Error("Not authenticated");
+    if (expected !== undefined && expected !== userId) throw new Error("Signed in as somebody else");
     return userId;
 }
 
@@ -103,8 +110,8 @@ async function readStored(clerkId: string): Promise<Progress> {
 }
 
 /** Finished lessons, as the database has them. */
-export async function getLearnerProgress(): Promise<Progress> {
-    const clerkId = await signedInClerkId();
+export async function getLearnerProgress(expectedClerkId?: unknown): Promise<Progress> {
+    const clerkId = await signedInClerkId(expectedClerkId);
     await connectToDatabase();
     return readStored(clerkId);
 }
@@ -121,8 +128,8 @@ const MAX_SAVE_TRIES = 5;
  * lesson is lost. Without this, the lesson could be recovered only by the
  * device that took it syncing again.
  */
-export async function saveLearnerProgress(progress: unknown): Promise<Progress> {
-    const clerkId = await signedInClerkId();
+export async function saveLearnerProgress(progress: unknown, expectedClerkId?: unknown): Promise<Progress> {
+    const clerkId = await signedInClerkId(expectedClerkId);
     const incoming = parseProgress(progress);
     await connectToDatabase();
     // A session outlives its deleted account by up to a minute
