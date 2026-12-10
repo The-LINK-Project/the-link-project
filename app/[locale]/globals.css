@@ -521,12 +521,16 @@ html[data-survey] [data-chat-launcher] {
     }
 }
 
-/* Community outreach (/outreach) is its photos on deep green. The green
-   starts at the top of the screen, so the header and the browser's overscroll
-   take it too, and the header's light controls go see-through. */
-html:has([data-gallery-page]),
-body:has([data-gallery-page]) {
+/* Community outreach (/outreach) is its photos on deep green with a painted
+   wall's faint grain. Both sit behind the whole page, so the header and the
+   browser's overscroll are the same shade as the wall, and the header's light
+   controls go see-through. */
+html:has([data-gallery-page]) {
     background-color: #183526;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body:has([data-gallery-page]) {
+    background: transparent;
 }
 body:has([data-gallery-page]) [data-site-header] {
     color: #f3efe6;
@@ -535,12 +539,6 @@ body:has([data-gallery-page]) [data-site-header] [class*="bg-background"] {
     border-color: rgb(255 255 255 / 0.25);
     background-color: transparent;
     color: inherit;
-}
-
-/* The page's green, with a painted wall's faint grain */
-.gallery-wall {
-    background-color: #183526;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Outreach wall tiles (outreach/page.tsx). Hovering lifts a tile a touch and

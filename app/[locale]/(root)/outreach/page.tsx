@@ -52,7 +52,7 @@ export default function OutreachPage({ params }: { params: Promise<{ locale: str
     return (
         <div
             data-gallery-page
-            className="gallery-wall relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip"
+            className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip"
         >
             <h1 className="sr-only">{t("metaTitle")}</h1>
             <div className="container mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pb-28">
