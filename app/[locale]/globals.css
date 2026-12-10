@@ -542,7 +542,7 @@ body:has([data-gallery-page]) [data-site-header] [class*="bg-background"] {
 }
 
 /* Outreach wall tiles (outreach/page.tsx). Hovering lifts a tile a touch and
-   eases its photo in closer inside the frame, while the rest dim back. Only
+   eases its photo in closer inside the frame. Only
    transform-type properties and opacity move: the lift shadow is a layer that
    fades in, never an animated box-shadow, so nothing repaints. A tile stays
    on top until it has fully settled back (the z-index waits for it). */
@@ -560,7 +560,6 @@ body:has([data-gallery-page]) [data-site-header] [class*="bg-background"] {
     transition:
         translate 0.55s var(--og-ease),
         scale 0.55s var(--og-ease),
-        opacity 0.45s ease,
         z-index 0s linear 0.55s;
     animation: og-tile-in 0.7s var(--og-ease) backwards;
     animation-delay: calc(min(var(--i, 0), 16) * 35ms);
@@ -610,9 +609,6 @@ body:has([data-gallery-page]) [data-site-header] [class*="bg-background"] {
     }
     .og-tile:hover img {
         scale: 1.07;
-    }
-    .og-wall:has(.og-tile:hover) .og-tile:not(:hover) {
-        opacity: 0.62;
     }
 }
 @media (prefers-reduced-motion: reduce) {
