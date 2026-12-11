@@ -455,7 +455,7 @@ export const ASSUMPTION_GROUPS: Group[] = [
                 unit: "US$",
                 step: 10,
                 basis: "setting",
-                note: "S$10, set in AI Studio → Spend (11 Dec 2026). 0 means none.",
+                note: "0 means none. Today S$10 (about US$7.74), set in AI Studio → Spend.",
             },
             {
                 kind: "number",
@@ -464,7 +464,7 @@ export const ASSUMPTION_GROUPS: Group[] = [
                 unit: "US$",
                 step: 10,
                 basis: "price",
-                note: "S$26.51 on 11 Dec 2026, auto-reload off.",
+                note: "0 means not tracked. S$26.51 (about US$20.52) on 11 Dec 2026, auto-reload off.",
             },
         ],
     },

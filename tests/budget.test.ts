@@ -149,7 +149,9 @@ describe("a month of LINK", () => {
     });
 
     it("flags the project's own spend cap and prepaid credit", () => {
-        const e = estimate(inputs());
+        const off = estimate(inputs());
+        expect(off.notices.some((n) => n.id === "gemini-cap" || n.id === "gemini-credit")).toBe(false);
+        const e = estimate(inputs({ geminiSpendCap: 7.74, geminiCredit: 20.52 }));
         expect(e.notices.find((n) => n.id === "gemini-cap")).toBeDefined();
         expect(e.notices.find((n) => n.id === "gemini-credit")?.title).toMatch(/days?$/);
         const roomy = estimate(inputs({ geminiSpendCap: 0, geminiCredit: 10_000 }));
