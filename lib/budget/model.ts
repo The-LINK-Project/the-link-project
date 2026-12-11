@@ -656,7 +656,7 @@ function notices(
             body: `The project caps Gemini at ${money(inputs.geminiSpendCap)} a month; this needs about ${money(gemini)}. Past the cap every key stops until the 1st. AI Studio → Spend → Edit spend cap.`,
         });
     }
-    if (gemini > 0 && inputs.geminiCredit < gemini) {
+    if (inputs.geminiCredit > 0 && gemini > inputs.geminiCredit) {
         const days = Math.max(0, Math.floor((inputs.geminiCredit / gemini) * 30.4));
         out.push({
             id: "gemini-credit",

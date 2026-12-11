@@ -1,5 +1,5 @@
 import type { PricePeriod, TextModelId, VoiceId } from "./prices";
-import { GEMINI_ACCOUNT, USD_TO_SGD } from "./prices";
+import { USD_TO_SGD } from "./prices";
 
 export type Cadence = "month" | "year" | "once";
 
@@ -97,9 +97,9 @@ export type BudgetInputs = {
     // ---- margin and money
     contingency: number;
     fx: number;
-    /** The Gemini project's monthly spend cap, in US$. */
+    /** The Gemini project's monthly spend cap, in US$. 0 means none. */
     geminiSpendCap: number;
-    /** Prepaid Gemini credit left, in US$. */
+    /** Prepaid Gemini credit left, in US$. 0 means not tracked. */
     geminiCredit: number;
 };
 
@@ -176,8 +176,9 @@ export const DEFAULT_INPUTS: BudgetInputs = {
 
     contingency: 10,
     fx: USD_TO_SGD,
-    geminiSpendCap: Math.round((GEMINI_ACCOUNT.spendCapSgd / USD_TO_SGD) * 100) / 100,
-    geminiCredit: Math.round((GEMINI_ACCOUNT.creditSgd / USD_TO_SGD) * 100) / 100,
+    // Off by default: the S$10 cap and S$26.51 credit get raised before launch.
+    geminiSpendCap: 0,
+    geminiCredit: 0,
 };
 
 type ScenarioFields = Pick<
