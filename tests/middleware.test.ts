@@ -145,10 +145,12 @@ describe("middleware guard", () => {
         "/contact",
         "/outreach",
         "/privacy",
+        "/budget",
         "/sign-in",
         "/bn",
         "/bn/about",
         "/bn/outreach",
+        "/bn/budget",
     ])("lets anyone see %s", async (path) => {
         const { status, location } = await visit(path);
         if (isRedirect(status)) {
@@ -178,7 +180,7 @@ describe("Clerk on public pages", () => {
     }
 
     // Reading these never needs the session, so Clerk is left out of it
-    it.each(["/", "/bn", "/about", "/en/outreach", "/ta/privacy", "/contact"])(
+    it.each(["/", "/bn", "/about", "/en/outreach", "/ta/privacy", "/contact", "/budget", "/en/budget"])(
         "serves %s without Clerk",
         async (path) => {
             expect(await clerkRan(path)).toBe(false);

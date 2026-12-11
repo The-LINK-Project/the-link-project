@@ -18,6 +18,8 @@ const publicRoutePatterns = [
     /^\/about$/,
     /^\/outreach$/,
     /^\/privacy$/,
+    // The Cost Planner: public but unlinked (app/[locale]/(root)/budget).
+    /^\/budget$/,
     // Sends on to sign-up or the dashboard itself (app/[locale]/(root)/start).
     /^\/start$/,
 ];
@@ -35,7 +37,7 @@ const isAdminPath = (path: string) =>
 // Clerk before the page even starts. Sign-in, sign-up, /start and
 // delete-account keep Clerk, as do form posts and server actions (they post to
 // the page's own address and may call auth()).
-const clerkFreePatterns = [/^\/$/, /^\/about$/, /^\/contact$/, /^\/outreach$/, /^\/privacy$/];
+const clerkFreePatterns = [/^\/$/, /^\/about$/, /^\/budget$/, /^\/contact$/, /^\/outreach$/, /^\/privacy$/];
 
 const isClerkFreePath = (path: string) =>
     clerkFreePatterns.some((pattern) => pattern.test(path));
