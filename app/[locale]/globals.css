@@ -302,6 +302,36 @@ body:has([data-survey]) [data-chat-launcher] {
     display: none;
 }
 
+/* The Cost Planner (/budget) is a tool for the team, not a page for
+   learners: near-black, with LINK's mint for the figures that matter. It has
+   its own top bar, so the site header and the chat step aside. */
+html:has([data-budget]),
+body:has([data-budget]) {
+    background-color: #0a0b0b;
+    color-scheme: dark;
+}
+body:has([data-budget]) [data-site-header],
+body:has([data-budget]) [data-chat-launcher] {
+    display: none;
+}
+[data-budget],
+[data-budget-tip] {
+    --b-bg: #0a0b0b;
+    --b-panel: #121414;
+    --b-raised: #1b1e1d;
+    --b-line: rgb(255 255 255 / 0.08);
+    --b-line-strong: rgb(255 255 255 / 0.16);
+    --b-text: #eef2f0;
+    --b-soft: #a0a9a5;
+    --b-faint: #7f8884;
+    --b-mint: #72e3ad;
+    --b-amber: #f5b94a;
+    --b-red: #ff8466;
+}
+.budget-mono {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 /* The same again for browsers without :has(), from the mark the lesson or
    survey puts on the page once it runs (components/shared/PageMark.tsx). Kept
    as rules of their own: a browser that cannot read one selector in a list
