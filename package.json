@@ -16,6 +16,7 @@
     "migration:backfill-lesson-completed": "tsx scripts/backfill-lesson-completed.ts",
     "migration:dedupe-lesson-progress": "tsx scripts/dedupe-lesson-progress.ts",
     "migration:drop-user-unique-indexes": "tsx scripts/drop-user-unique-indexes.ts",
+    "migration:merge-old-progress": "tsx scripts/merge-old-progress.ts",
     "seed:games": "tsx scripts/seed-games.ts"
   },
   "dependencies": {

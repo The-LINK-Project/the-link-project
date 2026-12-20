@@ -5,7 +5,8 @@
  *
  * The browser is where learning is recorded, and lessons work without the
  * server. This copy exists so that a learner who signs in on another device, or
- * clears their browser, does not find every lesson marked new.
+ * clears their browser, does not find every lesson marked new. The mobile app
+ * reads and writes the same copy, so the phone counts as another device.
  *
  * The merge never takes anything away. A lesson finished anywhere is finished,
  * and the best result stands, so two devices can write in any order and end up
@@ -15,9 +16,8 @@
 import { auth } from "@clerk/nextjs/server";
 
 import { connectToDatabase } from "@/lib/database";
-import LearnerProgress from "@/lib/database/models/learnerProgress.model";
-import { isDeletedUser } from "@/lib/userSync";
-import { mergeProgress, type LessonRecord, type Progress, type SpeakingRecord } from "@/lib/progress/model";
+import type { LessonRecord, Progress, SpeakingRecord } from "@/lib/progress/model";
+import { mergeIntoSavedProgress, readSavedProgress } from "@/lib/progress/saved";
 
 const LESSON_ID = /^[a-z0-9-]{1,64}$/;
 /** Far more lessons than the app will ever ship; a bound, not a target. */
@@ -102,64 +102,19 @@ async function signedInClerkId(expected?: unknown): Promise<string> {
     return userId;
 }
 
-async function readStored(clerkId: string): Promise<Progress> {
-    const found = await LearnerProgress.findOne({ clerkId })
-        .select("lessons")
-        .lean<{ lessons?: Record<string, LessonRecord> }>();
-    return { lessons: found?.lessons ?? {} };
-}
-
 /** Finished lessons, as the database has them. */
 export async function getLearnerProgress(expectedClerkId?: unknown): Promise<Progress> {
     const clerkId = await signedInClerkId(expectedClerkId);
     await connectToDatabase();
-    return readStored(clerkId);
+    return readSavedProgress(clerkId);
 }
 
-/** Far more than two devices saving at once will ever need. */
-const MAX_SAVE_TRIES = 5;
-
-/**
- * Merge the browser's copy into the stored one and return the result.
- *
- * The write only lands on the copy it was merged from, as in the mobile API.
- * Two devices saving at once both read the same copy; the second write then
- * matches nothing, and it reads again and merges again, so neither device's
- * lesson is lost. Without this, the lesson could be recovered only by the
- * device that took it syncing again.
- */
+/** Merge the browser's copy into the saved one and return the result. */
 export async function saveLearnerProgress(progress: unknown, expectedClerkId?: unknown): Promise<Progress> {
     const clerkId = await signedInClerkId(expectedClerkId);
     const incoming = parseProgress(progress);
     await connectToDatabase();
-    // A session outlives its deleted account by up to a minute
-    if (await isDeletedUser(clerkId)) throw new Error("Not authenticated");
-    // The unique clerkId index is what turns a crossed write into a retry, so
-    // it must exist before the first write. Cached by Mongoose after the first.
-    await LearnerProgress.init();
-    for (let tries = 0; tries < MAX_SAVE_TRIES; tries++) {
-        const found = await LearnerProgress.findOne({ clerkId })
-            .select("lessons version")
-            .lean<{ lessons?: Record<string, LessonRecord>; version?: number }>();
-        const merged = mergeProgress({ lessons: found?.lessons ?? {} }, incoming);
-        const version = found?.version;
-        try {
-            // A copy that does not match upserts, and the unique clerkId turns
-            // that into a duplicate key: someone else wrote first.
-            await LearnerProgress.updateOne(
-                { clerkId, version: version ?? { $exists: false } },
-                { $set: { lessons: merged.lessons, version: (version ?? 0) + 1 } },
-                { upsert: true },
-            );
-            // Deleted while this was writing (see upsertUserByClerkId)
-            if (await isDeletedUser(clerkId)) {
-                await LearnerProgress.deleteOne({ clerkId });
-                throw new Error("Not authenticated");
-            }
-            return merged;
-        } catch (error) {
-            if ((error as { code?: number }).code !== 11000) throw error;
-        }
-    }
-    throw new Error("Progress kept changing while it was being saved");
+    const saved = await mergeIntoSavedProgress(clerkId, incoming);
+    if (!saved) throw new Error("Not authenticated");
+    return saved;
 }

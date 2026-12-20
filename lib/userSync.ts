@@ -12,7 +12,9 @@ import { isClerkAPIResponseError } from "@clerk/nextjs/errors";
 import User from "@/lib/database/models/user.model";
 import DeletedUser from "@/lib/database/models/deletedUser.model";
 import LessonProgress from "@/lib/database/models/lessonProgress.model";
-import LearnerProgress from "@/lib/database/models/learnerProgress.model";
+import LearnerProgress, {
+    OLD_PROGRESS_COLLECTION,
+} from "@/lib/database/models/learnerProgress.model";
 import QuizResult from "@/lib/database/models/quizResult.model";
 import WordMatchResult from "@/lib/database/models/wordMatchResult.model";
 import PictureStoryResult from "@/lib/database/models/pictureStoryResult.model";
@@ -249,8 +251,11 @@ export async function deleteUser(clerkId: string) {
         );
 
         // Lesson progress is keyed by Clerk id, not by the User row, so it is
-        // removed even for an account that never got one
+        // removed even for an account that never got one. The app's API clears
+        // the shared copy too, for a deletion it hears of; whichever is second
+        // finds nothing. The copy from before it was shared is this site's alone
         await LearnerProgress.deleteOne({ clerkId });
+        await mongoose.connection.collection(OLD_PROGRESS_COLLECTION).deleteOne({ clerkId });
 
         // Find user to delete
         const userToDelete = await User.findOne({ clerkId });

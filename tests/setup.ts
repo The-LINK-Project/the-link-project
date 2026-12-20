@@ -23,10 +23,13 @@ process.env.WEBHOOK_SECRET =
     "whsec_" + Buffer.from("test-webhook-secret").toString("base64");
 
 afterEach(async () => {
-    const db = mongoose.connection.db;
-    if (!db) return;
-    for (const collection of await db.collections()) {
-        await collection.deleteMany({});
+    if (!mongoose.connection.db) return;
+    // The site's own database, and the app's, where lesson progress is shared
+    for (const name of ["Users", "link_mobile"]) {
+        const db = mongoose.connection.getClient().db(name);
+        for (const collection of await db.collections()) {
+            await collection.deleteMany({});
+        }
     }
 });
 

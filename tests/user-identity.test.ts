@@ -398,6 +398,9 @@ describe("Clerk webhook", () => {
         signIn(user);
         await ensureUser();
         await LearnerProgress.create({ clerkId: "user_A", lessons: {} });
+        // The backup from before progress was shared with the app goes as well
+        const oldProgress = mongoose.connection.collection("learnerprogress");
+        await oldProgress.insertOne({ clerkId: "user_A", lessons: {} });
 
         const first = await deliver("user.deleted", {
             id: "user_A",
@@ -412,6 +415,7 @@ describe("Clerk webhook", () => {
         expect(again.status).toBe(200);
         expect(await User.countDocuments()).toBe(0);
         expect(await LearnerProgress.countDocuments()).toBe(0);
+        expect(await oldProgress.countDocuments()).toBe(0);
     });
 
     it("rejects a forged request", async () => {

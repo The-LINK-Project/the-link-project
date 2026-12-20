@@ -58,7 +58,7 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
                 Privacy Policy: The LINK Project app
             </h1>
             <p>
-                <strong>Effective date:</strong> 7 November 2026
+                <strong>Effective date:</strong> 21 December 2026
             </p>
             <p>
                 This privacy policy explains what information The LINK Project app
@@ -100,9 +100,11 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
                 the same email and password, and your profile is the same on both.
             </p>
             <p>
-                Your learning in the app is kept separately from the website. Lessons
-                you finish in the app are not shown on the website, and lessons you
-                finish on the website are not shown in the app.
+                Your finished lessons are shared between the app and the website. A
+                lesson you finish in the app also shows as finished on the website,
+                and a lesson you finish on the website also shows as finished in the
+                app. A lesson you have started but not finished stays on the device
+                where you started it.
             </p>
             <p>
                 Because it is one account, deleting your account in the app also
@@ -150,7 +152,8 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
             </ul>
             <p>
                 We keep your finished lessons on our server so you do not lose your
-                progress if you lose or change your phone.
+                progress if you lose or change your phone, and so the app and the
+                website show the same lessons as finished.
             </p>
             <p>
                 We <strong>do not</strong> keep your answers to exercises on our

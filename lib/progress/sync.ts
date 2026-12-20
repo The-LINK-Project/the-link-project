@@ -4,10 +4,10 @@
  * Copies finished lessons to the server and back.
  *
  * The browser is where learning is recorded, and lessons work without the
- * server. The server copy exists so a learner on another device, or with a
- * cleared browser, does not find every lesson marked new. So this runs in the
- * background, never blocks a page, and says nothing when it fails. The next
- * finished lesson, or the next visit, tries again.
+ * server. The server copy exists so a learner on another device, the mobile app
+ * included, or with a cleared browser, does not find every lesson marked new. So
+ * this runs in the background, never blocks a page, and says nothing when it
+ * fails. The next finished lesson, or the next visit, tries again.
  */
 
 import { useEffect } from "react";
@@ -57,12 +57,23 @@ export function syncProgress(): Promise<void> {
     return inFlight;
 }
 
-/** Syncs once progress is loaded, and after every finished lesson or talk. */
+/**
+ * Syncs once progress is loaded, after every finished lesson or talk, and when
+ * the learner comes back to the tab: a page left open since this morning would
+ * otherwise not show the lesson done on the phone at lunch.
+ */
 export function useProgressSync(ready: boolean) {
     useEffect(() => {
         if (!ready) return;
+        const onVisible = () => {
+            if (document.visibilityState === "visible") void syncProgress();
+        };
         setProgressListener(() => void syncProgress());
+        document.addEventListener("visibilitychange", onVisible);
         void syncProgress();
-        return () => setProgressListener(null);
+        return () => {
+            setProgressListener(null);
+            document.removeEventListener("visibilitychange", onVisible);
+        };
     }, [ready]);
 }
