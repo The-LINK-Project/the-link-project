@@ -100,11 +100,12 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
                 the same email and password, and your profile is the same on both.
             </p>
             <p>
-                Your finished lessons are shared between the app and the website. A
-                lesson you finish in the app also shows as finished on the website,
-                and a lesson you finish on the website also shows as finished in the
-                app. A lesson you have started but not finished stays on the device
-                where you started it.
+                Your lesson progress is shared between the app and the website. When
+                you finish a lesson, or the exercises in it, on one, the other shows
+                it too. If you stop in the middle of the exercises or a
+                conversation, your place stays on the device you were using. The
+                website has some lessons that are not in the app, so those show only
+                on the website.
             </p>
             <p>
                 Because it is one account, deleting your account in the app also
@@ -153,7 +154,7 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
             <p>
                 We keep your finished lessons on our server so you do not lose your
                 progress if you lose or change your phone, and so the app and the
-                website show the same lessons as finished.
+                website show the same progress.
             </p>
             <p>
                 We <strong>do not</strong> keep your answers to exercises on our

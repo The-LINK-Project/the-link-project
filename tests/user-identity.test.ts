@@ -418,6 +418,26 @@ describe("Clerk webhook", () => {
         expect(await oldProgress.countDocuments()).toBe(0);
     });
 
+    it("still deletes everything else when the app's database refuses, and retries", async () => {
+        const user = clerkUser("user_A", { email: "a@x.com" });
+        signIn(user);
+        await ensureUser();
+        await LearnerProgress.create({ clerkId: "user_A", lessons: {} });
+        const refused = vi
+            .spyOn(LearnerProgress, "deleteOne")
+            .mockRejectedValueOnce(new Error("not authorized on link_mobile"));
+
+        const first = deliver("user.deleted", { id: "user_A", deleted: true });
+        await expect(first).rejects.toThrow("not authorized");
+        expect(await User.countDocuments()).toBe(0);
+        expect(await LearnerProgress.countDocuments()).toBe(1);
+
+        refused.mockRestore();
+        const again = await deliver("user.deleted", { id: "user_A", deleted: true });
+        expect(again.status).toBe(200);
+        expect(await LearnerProgress.countDocuments()).toBe(0);
+    });
+
     it("rejects a forged request", async () => {
         const response = await clerkWebhook(
             new Request("http://localhost/api/webhook/clerk", {

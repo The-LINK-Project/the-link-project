@@ -15,7 +15,13 @@ import { useEffect } from "react";
 import { getLearnerProgress, saveLearnerProgress } from "@/lib/actions/learnerProgress.actions";
 
 import { readProgress } from "./model";
-import { getProgressData, mergeRemoteProgress, progressOwner, setProgressListener } from "./store";
+import {
+    acceptSavedProgress,
+    getProgressData,
+    mergeRemoteProgress,
+    progressOwner,
+    setProgressListener,
+} from "./store";
 
 let inFlight: Promise<void> | null = null;
 let again = false;
@@ -34,9 +40,10 @@ async function syncOnce(): Promise<void> {
     if (progressOwner() !== owner) return;
     const browserKnowsMore = mergeRemoteProgress(remote);
     if (!browserKnowsMore) return;
-    const saved = await saveLearnerProgress(getProgressData().progress, owner);
+    const sent = getProgressData().progress;
+    const saved = await saveLearnerProgress(sent, owner);
     if (progressOwner() !== owner) return;
-    mergeRemoteProgress(readProgress(saved));
+    acceptSavedProgress(sent, readProgress(saved));
 }
 
 /** Safe to call at any time: calls made during a sync are folded into one more. */

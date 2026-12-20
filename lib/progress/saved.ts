@@ -3,16 +3,27 @@
 // exporting these as server actions would let anyone read or write anybody's
 // progress. Callers connect to the database first.
 
+import mongoose from "mongoose";
+
 import DeletedUser from "@/lib/database/models/deletedUser.model";
-import LearnerProgress from "@/lib/database/models/learnerProgress.model";
+import LearnerProgress, { MOBILE_DB_NAME } from "@/lib/database/models/learnerProgress.model";
 
 import { mergeProgress, type LessonRecord, type Progress } from "./model";
 
 /** Far more than a laptop and a phone saving at once will ever need. */
 const MAX_SAVE_TRIES = 5;
 
-async function isDeleted(clerkId: string): Promise<boolean> {
-    return Boolean(await DeletedUser.exists({ _id: clerkId }));
+/**
+ * Whether either product has recorded the account as deleted. Whichever the
+ * learner deleted it from knows first, and the other hears from Clerk after.
+ */
+export async function isDeletedAnywhere(clerkId: string): Promise<boolean> {
+    const appUsers = mongoose.connection.useDb(MOBILE_DB_NAME, { useCache: true }).collection("users");
+    const [here, inApp] = await Promise.all([
+        DeletedUser.exists({ _id: clerkId }),
+        appUsers.findOne({ clerkId, deletedAt: { $exists: true } }, { projection: { _id: 1 } }),
+    ]);
+    return Boolean(here || inApp);
 }
 
 /** Finished lessons, as the database has them. */
@@ -38,7 +49,7 @@ export async function mergeIntoSavedProgress(
     incoming: Progress,
 ): Promise<Progress | null> {
     // A session outlives its deleted account by up to a minute
-    if (await isDeleted(clerkId)) return null;
+    if (await isDeletedAnywhere(clerkId)) return null;
     // The unique clerkId index is what turns a crossed write into a retry, so
     // it must exist before the first write. Cached by Mongoose after the first.
     await LearnerProgress.init();
@@ -61,7 +72,7 @@ export async function mergeIntoSavedProgress(
             continue;
         }
         // Deleted while this was writing (see upsertUserByClerkId)
-        if (await isDeleted(clerkId)) {
+        if (await isDeletedAnywhere(clerkId)) {
             await LearnerProgress.deleteOne({ clerkId });
             return null;
         }

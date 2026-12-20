@@ -273,6 +273,52 @@ export function sameProgress(a: Progress, b: Progress): boolean {
     return JSON.stringify(sortKeys(a.lessons)) === JSON.stringify(sortKeys(b.lessons));
 }
 
+/**
+ * Dates the server moved back when it saved them. A device whose clock runs
+ * fast writes dates ahead of the server's, and the server keeps its own now in
+ * their place. Each entry pairs the date the browser sent with the one kept.
+ */
+export type KeptDates = Record<string, { lesson?: [string, string]; speaking?: [string, string] }>;
+
+/** The dates the server kept earlier than the browser sent them, read from its answer to a save. */
+export function keptDates(sent: Progress, saved: Progress): KeptDates {
+    const kept: KeptDates = {};
+    const movedBack = (ours?: string, theirs?: string): [string, string] | undefined =>
+        ours && theirs && Date.parse(theirs) < Date.parse(ours) ? [ours, theirs] : undefined;
+    for (const [id, ours] of Object.entries(sent.lessons)) {
+        const theirs = saved.lessons[id];
+        if (!theirs) continue;
+        const lesson = movedBack(ours.completedAt, theirs.completedAt);
+        const speaking = movedBack(ours.speaking?.completedAt, theirs.speaking?.completedAt);
+        if (lesson || speaking) {
+            kept[id] = { ...(lesson ? { lesson } : {}), ...(speaking ? { speaking } : {}) };
+        }
+    }
+    return kept;
+}
+
+/**
+ * The browser's progress as the server keeps it: a date it moved back reads as
+ * the date it kept. Only for telling whether the browser knows anything more;
+ * it goes on showing its own dates.
+ */
+export function asServerKeeps(progress: Progress, kept: KeptDates): Progress {
+    let lessons = progress.lessons;
+    for (const [id, { lesson, speaking }] of Object.entries(kept)) {
+        const ours = lessons[id];
+        if (!ours) continue;
+        let record = ours;
+        if (lesson && record.completedAt === lesson[0]) {
+            record = { ...record, completedAt: lesson[1] };
+        }
+        if (speaking && record.speaking?.completedAt === speaking[0]) {
+            record = { ...record, speaking: { ...record.speaking, completedAt: speaking[1] } };
+        }
+        if (record !== ours) lessons = { ...lessons, [id]: record };
+    }
+    return lessons === progress.lessons ? progress : { lessons };
+}
+
 function sortKeys(lessons: Record<string, LessonRecord>) {
     return Object.keys(lessons)
         .sort()

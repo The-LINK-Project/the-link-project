@@ -186,6 +186,19 @@ describe("progress shared with the mobile app", () => {
     });
 });
 
+describe("an account deleted from the app", () => {
+    it("cannot have progress written back by a tab still open on the website", async () => {
+        const app = mongoose.connection.getClient().db("link_mobile");
+        await getLearnerProgress();
+        await app.collection("users").insertOne({ clerkId: "user_A", deletedAt: new Date() });
+
+        await expect(
+            saveLearnerProgress({ lessons: { "mrt-basics": lesson(new Date().toISOString()) } }),
+        ).rejects.toThrow("Not authenticated");
+        expect(await app.collection("progress").countDocuments()).toBe(0);
+    });
+});
+
 describe("mergeOldProgress", () => {
     const old = () => mongoose.connection.collection("learnerprogress");
     const app = (name: string) => mongoose.connection.getClient().db("link_mobile").collection(name);
@@ -205,6 +218,8 @@ describe("mergeOldProgress", () => {
             { clerkId: "user_same", lessons: { "clinic-visit": record(4) } },
             { clerkId: "user_gone_web", lessons: { "mrt-basics": record(1) } },
             { clerkId: "user_gone_app", lessons: { "mrt-basics": record(1) } },
+            // Deleted before the site recorded deletions: only Clerk can tell
+            { clerkId: "user_unknown", lessons: { "mrt-basics": record(1) } },
             { clerkId: "user_broken", lessons: { "mrt-basics": record(3), "work-safety": { runs: "x" } } },
         ]);
         await app("progress").insertMany([
@@ -219,24 +234,26 @@ describe("mergeOldProgress", () => {
         await app("users").insertOne({ clerkId: "user_gone_app", deletedAt: new Date() });
     });
 
+    const accountExists = async (clerkId: string) => clerkId !== "user_unknown";
     const expected = {
-        learners: 6,
+        learners: 7,
         merged: 3,
         lessonsAdded: 3,
         upToDate: 1,
         deletedAccounts: 2,
+        unknownAccounts: 1,
         unreadableLessons: 1,
     };
 
     it("says what it would do, and writes nothing, on a dry run", async () => {
         const before = await app("progress").find({}).toArray();
-        expect(await mergeOldProgress({ apply: false })).toEqual(expected);
+        expect(await mergeOldProgress({ apply: false, accountExists })).toEqual(expected);
         expect(await app("progress").find({}).toArray()).toEqual(before);
     });
 
     it("merges without taking anything away, and leaves the old copy as it was", async () => {
         const before = await old().find({}).toArray();
-        expect(await mergeOldProgress({ apply: true })).toEqual(expected);
+        expect(await mergeOldProgress({ apply: true, accountExists })).toEqual(expected);
 
         const lessonsOf = async (clerkId: string) =>
             (await app("progress").findOne({ clerkId }))?.lessons;
@@ -249,13 +266,14 @@ describe("mergeOldProgress", () => {
         expect(await lessonsOf("user_broken")).toEqual({ "mrt-basics": record(3) });
         expect(await lessonsOf("user_gone_web")).toBeUndefined();
         expect(await lessonsOf("user_gone_app")).toBeUndefined();
+        expect(await lessonsOf("user_unknown")).toBeUndefined();
         expect(await old().find({}).toArray()).toEqual(before);
     });
 
     it("changes nothing the second time", async () => {
-        await mergeOldProgress({ apply: true });
+        await mergeOldProgress({ apply: true, accountExists });
         const once = await app("progress").find({}).toArray();
-        expect(await mergeOldProgress({ apply: true })).toMatchObject({ merged: 0, upToDate: 4 });
+        expect(await mergeOldProgress({ apply: true, accountExists })).toMatchObject({ merged: 0, upToDate: 4 });
         expect(await app("progress").find({}).toArray()).toEqual(once);
     });
 });

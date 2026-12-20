@@ -253,73 +253,85 @@ export async function deleteUser(clerkId: string) {
         // Lesson progress is keyed by Clerk id, not by the User row, so it is
         // removed even for an account that never got one. The app's API clears
         // the shared copy too, for a deletion it hears of; whichever is second
-        // finds nothing. The copy from before it was shared is this site's alone
-        await LearnerProgress.deleteOne({ clerkId });
-        await mongoose.connection.collection(OLD_PROGRESS_COLLECTION).deleteOne({ clerkId });
-
-        // Find user to delete
-        const userToDelete = await User.findOne({ clerkId });
-
-        // No row means there is nothing left to remove: either a Clerk retry
-        // after an earlier run finished, or a user who never had a web User
-        // row. Everything below is keyed by the row's _id, so without it
-        // there is nothing to find. Throwing here would make the webhook 500
-        // and Clerk would retry forever
-        if (!userToDelete) {
-            return null;
-        }
-
-        const userId = userToDelete._id;
-
-        // Submitted survey responses were given as anonymous (see the note in
-        // surveyResponse.model.ts), so they stay in the results and only lose
-        // the link to the person. Each gets its own random id: unsetting
-        // userId would collide on the unique {userId, surveyId} index once two
-        // deleted users have answered the same survey, and one shared id
-        // would still tie this person's responses to each other
-        const submittedResponses = await SurveyResponse.find({
-            userId,
-            status: "submitted",
-        })
-            .select("_id")
-            .lean<{ _id: mongoose.Types.ObjectId }[]>();
-
-        if (submittedResponses.length > 0) {
-            await SurveyResponse.bulkWrite(
-                submittedResponses.map((response) => ({
-                    updateOne: {
-                        filter: { _id: response._id },
-                        update: {
-                            $set: { userId: new mongoose.Types.ObjectId() },
-                        },
-                    },
-                })),
-            );
-        }
-
-        // Everything still linked to the user is theirs, unsent survey drafts
-        // and declines included: only submitting hands answers over
-        await Promise.all([
-            LessonProgress.deleteMany({ userId }),
-            QuizResult.deleteMany({ userId }),
-            WordMatchResult.deleteMany({ userId }),
-            PictureStoryResult.deleteMany({ userId }),
-            SurveyResponse.deleteMany({ userId }),
+        // finds nothing. The copy from before it was shared is this site's alone.
+        // The shared copy is in another database, so a failure there waits until
+        // everything here is gone, and then makes Clerk retry
+        const progressRemoved = await Promise.allSettled([
+            LearnerProgress.deleteOne({ clerkId }),
+            mongoose.connection.collection(OLD_PROGRESS_COLLECTION).deleteOne({ clerkId }),
         ]);
-
-        // The User row goes last. If anything above throws, Clerk retries and
-        // the row is still here to find the rest of the data by
-        const deletedUser = await User.findByIdAndDelete(userId);
-        // Only the admin pages that list users or aggregate their results —
-        // revalidating "/" would purge the cache of every route in the app
-        revalidatePath("/admin");
-        revalidatePath("/admin/users");
-        revalidatePath("/admin/quiz");
-        revalidatePath("/admin/surveys");
-
-        return deletedUser ? JSON.parse(JSON.stringify(deletedUser)) : null;
+        const deletedUser = await deleteUserRow(clerkId);
+        for (const result of progressRemoved) {
+            if (result.status === "rejected") throw result.reason;
+        }
+        return deletedUser;
     } catch (error) {
         console.log(error);
         throw error;
     }
+}
+
+/** Everything this site keeps by the User row, and the row itself. */
+async function deleteUserRow(clerkId: string) {
+    // Find user to delete
+    const userToDelete = await User.findOne({ clerkId });
+
+    // No row means there is nothing left to remove: either a Clerk retry
+    // after an earlier run finished, or a user who never had a web User
+    // row. Everything below is keyed by the row's _id, so without it
+    // there is nothing to find. Throwing here would make the webhook 500
+    // and Clerk would retry forever
+    if (!userToDelete) {
+        return null;
+    }
+
+    const userId = userToDelete._id;
+
+    // Submitted survey responses were given as anonymous (see the note in
+    // surveyResponse.model.ts), so they stay in the results and only lose
+    // the link to the person. Each gets its own random id: unsetting
+    // userId would collide on the unique {userId, surveyId} index once two
+    // deleted users have answered the same survey, and one shared id
+    // would still tie this person's responses to each other
+    const submittedResponses = await SurveyResponse.find({
+        userId,
+        status: "submitted",
+    })
+        .select("_id")
+        .lean<{ _id: mongoose.Types.ObjectId }[]>();
+
+    if (submittedResponses.length > 0) {
+        await SurveyResponse.bulkWrite(
+            submittedResponses.map((response) => ({
+                updateOne: {
+                    filter: { _id: response._id },
+                    update: {
+                        $set: { userId: new mongoose.Types.ObjectId() },
+                    },
+                },
+            })),
+        );
+    }
+
+    // Everything still linked to the user is theirs, unsent survey drafts
+    // and declines included: only submitting hands answers over
+    await Promise.all([
+        LessonProgress.deleteMany({ userId }),
+        QuizResult.deleteMany({ userId }),
+        WordMatchResult.deleteMany({ userId }),
+        PictureStoryResult.deleteMany({ userId }),
+        SurveyResponse.deleteMany({ userId }),
+    ]);
+
+    // The User row goes last. If anything above throws, Clerk retries and
+    // the row is still here to find the rest of the data by
+    const deletedUser = await User.findByIdAndDelete(userId);
+    // Only the admin pages that list users or aggregate their results —
+    // revalidating "/" would purge the cache of every route in the app
+    revalidatePath("/admin");
+    revalidatePath("/admin/users");
+    revalidatePath("/admin/quiz");
+    revalidatePath("/admin/surveys");
+
+    return deletedUser ? JSON.parse(JSON.stringify(deletedUser)) : null;
 }
