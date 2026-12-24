@@ -25,7 +25,7 @@ export default function AboutPage({ params }: { params: Promise<{ locale: string
         <div className="min-h-screen px-5 pb-24 pt-20 font-body text-ink">
             <div className="mx-auto max-w-6xl">
                 <header className="mx-auto max-w-2xl text-center">
-                    <h1 className="font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                    <h1 className="font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl [&:lang(my)]:leading-[1.4]">
                         {t("headerTitle")}
                     </h1>
                     <p className="mt-5 text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
@@ -36,7 +36,7 @@ export default function AboutPage({ params }: { params: Promise<{ locale: string
                 <section aria-labelledby="team-heading" className="mt-16 sm:mt-20">
                     <h2
                         id="team-heading"
-                        className="text-center font-heading text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+                        className="text-center font-heading text-2xl font-bold tracking-tight text-ink sm:text-3xl [&:lang(my)]:leading-[1.4]"
                     >
                         {t("headerCall")}
                     </h2>

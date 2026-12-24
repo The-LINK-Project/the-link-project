@@ -27,7 +27,7 @@ export default function ContactPage({ params }: { params: Promise<{ locale: stri
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-eyebrow">
                     {t("headerCall")}
                 </p>
-                <h1 className="mb-4 font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                <h1 className="mb-4 font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl [&:lang(my)]:leading-[1.4]">
                     {t("headerTitle")}
                 </h1>
                 <p className="mb-6 text-lg leading-relaxed text-ink-soft">

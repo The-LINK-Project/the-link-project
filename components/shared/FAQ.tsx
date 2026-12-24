@@ -12,7 +12,7 @@ const FAQ = () => {
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-eyebrow">
                     FAQ
                 </p>
-                <h2 className="mt-4 font-heading text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
+                <h2 className="mt-4 font-heading text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl [&:lang(my)]:leading-[1.4]">
                     Frequently Asked Questions
                 </h2>
             </div>

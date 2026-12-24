@@ -10,7 +10,7 @@ export default function ErrorPage() {
     return (
         <div className="min-h-screen flex flex-col items-center justify-center px-6">
             <div className="text-center max-w-2xl">
-                <h1 className="text-3xl sm:text-4xl font-bold mb-4 text-gray-900">{t("title")}</h1>
+                <h1 className="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 [&:lang(my)]:leading-[1.4]">{t("title")}</h1>
                 <p className="text-gray-600 mb-8 text-lg">{t("body")}</p>
                 <Link
                     href="/"

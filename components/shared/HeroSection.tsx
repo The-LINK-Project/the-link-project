@@ -18,7 +18,7 @@ const HeroSection = () => {
         <section className="flex min-h-[68vh] flex-col items-center justify-center px-6 pb-6 pt-16 text-center sm:pb-8 sm:pt-20">
             <AwardBadge />
 
-            <h1 className="mt-8 font-heading text-[clamp(2.75rem,9vw,7.5rem)] font-extrabold leading-none tracking-[-0.035em] text-ink">
+            <h1 className="mt-8 font-heading text-[clamp(2.75rem,9vw,7.5rem)] font-extrabold leading-none tracking-[-0.035em] text-ink [&:lang(my)]:leading-[1.4]">
                 {hasLink ? (
                     <>
                         {before}

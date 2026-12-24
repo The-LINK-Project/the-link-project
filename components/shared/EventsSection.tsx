@@ -13,7 +13,7 @@ const EventsSection = () => {
                     <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
                         {t("subtitle")}
                     </p>
-                    <h2 className="mt-4 max-w-2xl font-heading text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl">
+                    <h2 className="mt-4 max-w-2xl font-heading text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl [&:lang(my)]:leading-[1.4]">
                         {t("title")}
                     </h2>
                 </div>
