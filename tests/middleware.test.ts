@@ -115,8 +115,8 @@ describe("middleware guard", () => {
         "/en/./dashboard",
         "/en/about/../admin",
         "/en/about/%2e%2e/admin",
-        // Looks like a public sign-in page, but next-intl decodes %25 and
-        // serves the page after it
+        // Looks like a public sign-in page. next-intl used to decode %25 and
+        // serve the page after it
         "/sign-in/%252e%252e/admin",
         "/bn/sign-in/%252e%252e/dashboard",
         "/sign-up/%252e%252e/lessons/mrt-basics",
@@ -129,9 +129,13 @@ describe("middleware guard", () => {
             const { status, location, served } = await visit(current);
 
             if (!isRedirect(status)) {
-                // Not redirected: what is served must be public or a 404
-                expect(served ?? "").not.toMatch(
-                    /\/(dashboard|admin|lessons|\w*survey|legacy)(\/|$)/,
+                // Not redirected: what is served must be public or a 404. The
+                // page is the first part after the locale. A later one is only
+                // a value handed to it: /en/sign-in/%252e%252e/admin is the
+                // sign-in page, as Next decodes a path once.
+                const page = served ?? new URL(ORIGIN + current).pathname;
+                expect(page).not.toMatch(
+                    /^(\/(en|bn|ta|bu|fi|in))?\/(dashboard|admin|lessons|\w*survey|legacy)(\/|$)/,
                 );
                 return;
             }
