@@ -69,7 +69,7 @@ const MobileAppSection = () => {
                         size is what lets the longest taped phrase, the Tamil
                         one, stay on one line. Burmese stacks its marks above
                         and below the line, so it needs more room between lines. */}
-                    <h2 className="isolate text-balance font-heading text-[clamp(2.125rem,10vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-ink sm:text-[3.25rem] lg:text-[clamp(3rem,4.4vw,3.4rem)] [&:lang(bu)]:leading-[1.45]">
+                    <h2 className="isolate text-balance font-heading text-[clamp(2.125rem,10vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-ink sm:text-[3.25rem] lg:text-[clamp(3rem,4.4vw,3.4rem)] [&:lang(my)]:leading-[1.45]">
                         {t.rich("title", {
                             tape: (chunks) => (
                                 <span className="relative inline-block whitespace-nowrap">

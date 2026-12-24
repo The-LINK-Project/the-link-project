@@ -1,7 +1,18 @@
 import { use } from "react";
 import { useTranslations } from "next-intl";
 import ContactForm from "@/components/contact/ContactForm";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "contactUs" });
+    return { title: `${t("headerTitle")} | The LINK Project`, description: t("headerDescription") };
+}
 
 export default function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
     // Tells next-intl the locale up front, so the page can be built ahead of

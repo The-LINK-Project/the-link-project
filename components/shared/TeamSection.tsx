@@ -35,7 +35,7 @@ const TeamSection = () => {
                     <div className="lg:pb-20">
                         {/* The tape behind the words echoes the hero's
                             wordmark, as the mobile app section's does. */}
-                        <h2 className="isolate max-w-xl text-balance font-heading text-[clamp(2.125rem,9vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-ink sm:text-[3.25rem] [&:lang(bu)]:leading-[1.45]">
+                        <h2 className="isolate max-w-xl text-balance font-heading text-[clamp(2.125rem,9vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-ink sm:text-[3.25rem] [&:lang(my)]:leading-[1.45]">
                             {t.rich("title", {
                                 tape: (chunks) => (
                                     <span className="relative inline-block whitespace-nowrap">

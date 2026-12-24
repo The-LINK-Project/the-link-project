@@ -1,8 +1,8 @@
 {
     "objectives": {
-        "item1": "Real-world English",
-        "item2": "Contextualised for Singapore",
-        "item3": "Learn beyond vocabulary"
+        "item1": "Bahasa Inggris untuk kehidupan nyata",
+        "item2": "Disesuaikan untuk Singapura",
+        "item3": "Belajar lebih dari sekadar kosakata"
     },
     "herosection": {
         "getstartedbutton": "Mulai Belajar Sekarang!",
@@ -10,7 +10,8 @@
         "header2": "dengan pelajaran berbasis AI untuk kehidupan nyata.",
         "name": "Proyek LINK",
         "award": "Pemenang Penghargaan Young Aurora · Hibah $10.000",
-        "altDashboard": "Dasbor Proyek LINK, dengan pelajaran yang sedang berjalan dan daftar pelajaran"
+        "altDashboard": "Dasbor Proyek LINK, dengan pelajaran yang sedang berjalan dan daftar pelajaran",
+        "workshopSurvey": "Survei lokakarya"
     },
     "getstartedbutton": {
         "start": "Mulai Belajar Sekarang!"
@@ -119,7 +120,10 @@
         "placeholderName": "Nama",
         "placeholderEmail": "Email",
         "placeholderMessage": "Pesan",
-        "submitButton": "Kirim"
+        "submitButton": "Kirim",
+        "sending": "Mengirim…",
+        "sent": "Pesan terkirim. Terima kasih!",
+        "failed": "Pesan tidak terkirim. Periksa koneksi internet Anda dan coba lagi."
     },
     "dashboard": {
         "headerCall": "Perjalanan Belajar Anda",
@@ -462,5 +466,27 @@
             "appreciation-filming": "Para duta menyaksikan pembukaan Hari Apresiasi",
             "appreciation-volunteer": "Relawan dan duta berkumpul untuk hari terima kasih"
         }
+    },
+    "nav": {
+        "home": "Beranda",
+        "contact": "Kontak",
+        "about": "Tentang Kami",
+        "outreach": "Penjangkauan Komunitas",
+        "outreachShort": "Komunitas",
+        "dashboard": "Dasbor",
+        "signUp": "Daftar",
+        "signIn": "Masuk",
+        "menu": "Menu",
+        "language": "Bahasa: {name}"
+    },
+    "notFound": {
+        "title": "Halaman tidak ditemukan",
+        "body": "Halaman ini tidak ada. Mungkin sudah dipindahkan.",
+        "back": "Kembali ke beranda"
+    },
+    "errorPage": {
+        "title": "Ada yang salah",
+        "body": "Coba lagi nanti, atau kembali ke beranda.",
+        "back": "Kembali ke beranda"
     }
 }

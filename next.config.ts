@@ -39,10 +39,12 @@ const nextConfig: NextConfig = {
         // Redirects run before files in public/ are served, and the games'
         // pictures live in public/games/icons, so that folder is left alone.
         const rest = ":path((?!icons(?:/|$)).*)";
-        return ["learn", "games", "results"].flatMap((section) => [
-            { source: `/${section}`, destination: `/legacy/${section}`, permanent: false },
+        // The learn and games lists became one page, /legacy itself.
+        const index = { learn: "/legacy", games: "/legacy", results: "/legacy/results" };
+        return (["learn", "games", "results"] as const).flatMap((section) => [
+            { source: `/${section}`, destination: index[section], permanent: false },
             { source: `/${section}/${rest}`, destination: `/legacy/${section}/:path`, permanent: false },
-            { source: `/${locale}/${section}`, destination: `/:locale/legacy/${section}`, permanent: false },
+            { source: `/${locale}/${section}`, destination: `/:locale${index[section]}`, permanent: false },
             {
                 source: `/${locale}/${section}/${rest}`,
                 destination: `/:locale/legacy/${section}/:path`,

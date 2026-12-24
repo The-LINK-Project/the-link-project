@@ -2,7 +2,18 @@ import React, { use } from "react";
 import Image from "next/image";
 import { aboutUsInformation } from "@/constants";
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "aboutUs" });
+    return { title: `${t("headerTitle")} | The LINK Project`, description: t("headerDescription") };
+}
 
 export default function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
     // Tells next-intl the locale up front, so the page can be built ahead of

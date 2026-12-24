@@ -16,7 +16,7 @@ const SolutionSection = () => {
                         <p className="text-xs font-bold uppercase tracking-[0.22em] text-eyebrow">
                             {t("subtitle")}
                         </p>
-                        <h2 className="mt-4 max-w-md font-heading [overflow-wrap:anywhere] text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl [&:lang(bu)]:leading-[1.45]">
+                        <h2 className="mt-4 max-w-md font-heading [overflow-wrap:anywhere] text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl [&:lang(my)]:leading-[1.45]">
                             {t("title")}
                         </h2>
 

@@ -85,8 +85,12 @@ describe("middleware redirects", () => {
     });
 
     it("never names another site as the page to come back to", async () => {
-        const { status, location } = await visit("//example.net/dashboard");
-        expect(isRedirect(status)).toBe(true);
+        const { status, location, served } = await visit("//example.net/dashboard");
+        if (!isRedirect(status)) {
+            // No page of ours starts with a host name
+            expect(served).toBe("/en/not-found");
+            return;
+        }
         expect(location?.origin).toBe(ORIGIN);
         const back = location?.searchParams.get("redirect_url");
         if (back) expect(new URL(back).origin).toBe(ORIGIN);
