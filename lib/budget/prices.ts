@@ -136,7 +136,7 @@ export const VOICE_LIMITS = { requestsPerDay: 100, requestsPerMinute: 10, models
 
 export type VercelRegion = "sin1" | "iad1";
 
-/** Pro on-demand rates. The website runs in sin1 (Singapore), the app's API in iad1. */
+/** Pro on-demand rates. The website and the app's API both run in sin1 (Singapore). */
 export const VERCEL_RATES: Record<
     VercelRegion,
     { invocationsPerMillion: number; cpuHour: number; memoryGbHour: number; originTransferGb: number }

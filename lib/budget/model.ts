@@ -415,7 +415,7 @@ export function estimate(inputs: BudgetInputs): Estimate {
 
     // ---- hosting
     const web = hosting(webUsage(inputs), "sin1", inputs.webPlan);
-    const api = hosting(apiUsage(inputs), "iad1", inputs.apiPlan);
+    const api = hosting(apiUsage(inputs), "sin1", inputs.apiPlan);
     const hostingDetail = (h: HostingCost) =>
         h.plan === "hobby"
             ? "Vercel Hobby, free" +

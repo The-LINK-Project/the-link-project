@@ -313,8 +313,8 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
 
             <H2>11. Where your information is stored</H2>
             <p>
-                Our team is in Singapore. Our database is stored in Singapore, and
-                our server runs in the United States. The companies above may also
+                Our team is in Singapore, and so are our database and our servers.
+                The companies above may also
                 store or process your information in other countries, including the
                 United States. Each of these companies has its own data protection terms. We choose
                 companies whose terms protect personal information to a standard
