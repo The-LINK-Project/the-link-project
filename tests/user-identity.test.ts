@@ -34,10 +34,12 @@ vi.mock("@clerk/nextjs/server", () => ({
                 if (clerk.getUserFails) throw new Error("Clerk API is down");
                 const user = clerk.users.get(id);
                 if (!user) {
-                    throw Object.assign(new Error("Not Found"), {
-                        clerkError: true,
+                    const { ClerkAPIResponseError } = await import(
+                        "@clerk/shared/error"
+                    );
+                    throw new ClerkAPIResponseError("Not Found", {
                         status: 404,
-                        errors: [],
+                        data: [],
                     });
                 }
                 return user;

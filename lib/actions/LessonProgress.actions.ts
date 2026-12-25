@@ -74,7 +74,7 @@ export async function initLessonProgress({
             const lessonProgress = await LessonProgress.findOneAndUpdate(
                 filter,
                 { $setOnInsert: insertDefaults },
-                { upsert: true, new: true },
+                { upsert: true, returnDocument: "after" },
             );
             return JSON.parse(JSON.stringify(lessonProgress));
         } catch (error: any) {
@@ -232,7 +232,7 @@ export async function updateLessonProgress({
         ];
 
         const filter = { userId: userId, lessonIndex: lessonIndex };
-        const options = { upsert: true, new: true };
+        const options = { upsert: true, returnDocument: "after" as const };
 
         let updatedLessonProgress;
         try {
