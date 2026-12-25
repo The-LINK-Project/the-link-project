@@ -262,10 +262,10 @@ export function createGeminiTutor(options: TutorOptions): TutorModel {
                 let running = 0;
                 let settled = false;
                 let failure: unknown = new GoogleError("Every voice is out of quota");
-                const hedges: ReturnType<typeof setTimeout>[] = [];
+                let hedge: ReturnType<typeof setTimeout> | undefined;
                 const settle = () => {
                     settled = true;
-                    hedges.forEach(clearTimeout);
+                    clearTimeout(hedge);
                 };
 
                 const startNext = () => {
@@ -282,7 +282,12 @@ export function createGeminiTutor(options: TutorOptions): TutorModel {
                     }
                     const voice = candidates[next++];
                     running++;
-                    hedges.push(setTimeout(startNext, hedgeAfterMs));
+                    // One hedge at a time, counted from the voice started last. A
+                    // voice that failed at once must not leave its timer behind:
+                    // it would start another voice early beside the one that
+                    // replaced it, spending quota on a reply already being voiced.
+                    clearTimeout(hedge);
+                    hedge = setTimeout(startNext, hedgeAfterMs);
                     voiced(voice).then(
                         (wav) => {
                             settle();
@@ -302,7 +307,21 @@ export function createGeminiTutor(options: TutorOptions): TutorModel {
     };
 }
 
-const SENTENCE_END = /(?<=[।.?!])\s+/;
+/**
+ * Where a sentence ends. After `।.?!` only with a space, so a price like 1.20
+ * stays whole. Burmese `။` and the full-width `。？！` of Chinese and Japanese
+ * end a sentence with or without one, since those scripts put no space there.
+ */
+const SENTENCE_END = /(?<=[।.?!])\s+|(?<=[။。？！])\s*/;
+/**
+ * Thai writes no full stop: it runs words together and puts a space where a
+ * clause or sentence ends. A space between two Thai letters is such an end; one
+ * beside an English word ("ไป Jurong East ใช่ไหม") is not split, so a place
+ * name is never voiced in halves.
+ */
+const THAI_BREAK = /(?<=[\u0E00-\u0E7F])\s+(?=[\u0E00-\u0E7F])/;
+/** A piece with no letter or digit in it, such as the second `?` of `?!`. */
+const NO_WORDS = /^[^\p{L}\p{N}]*$/u;
 /** A shorter sentence joins the next one, so a greeting is not a request of its own. */
 const MIN_CHUNK_LENGTH = 60;
 /** Every piece is a request against a quota, so a long reply is merged down to this many. */
@@ -317,10 +336,17 @@ const MAX_CHUNKS = 3;
  */
 export function speechChunks(text: string): string[] {
     const chunks: string[] = [];
-    for (const sentence of text.split(SENTENCE_END)) {
+    const sentences = text.split(SENTENCE_END).flatMap((piece) => piece.split(THAI_BREAK));
+    for (const sentence of sentences) {
         const trimmed = sentence.trim();
         if (!trimmed) continue;
         const last = chunks.length - 1;
+        // Punctuation alone stays with what it ends: a voice asked to read "？"
+        // gives back no audio, and the whole voice would be counted as failed.
+        if (NO_WORDS.test(trimmed)) {
+            if (last >= 0) chunks[last] += trimmed;
+            continue;
+        }
         if (last >= 0 && chunks[last].length < MIN_CHUNK_LENGTH) chunks[last] += ` ${trimmed}`;
         else chunks.push(trimmed);
     }
