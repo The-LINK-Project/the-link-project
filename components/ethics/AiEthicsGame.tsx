@@ -4,7 +4,7 @@ import { CircleCheck, CircleX, ThumbsUp, Timer, TriangleAlert } from "lucide-rea
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import GameTimer, { formatTime } from "@/components/games/GameTimer";
+import GameTimer, { formatTime } from "./GameTimer";
 import { LessonFooter } from "@/components/learn/LessonFooter";
 import { LessonProgress } from "@/components/learn/LessonProgress";
 import { LessonShell, ShellActions } from "@/components/learn/LessonShell";
@@ -33,7 +33,7 @@ import {
     type EthicsSlide,
     type EthicsSortCard,
     type EthicsVerdict,
-} from "@/constants/games/aiEthics";
+} from "@/constants/aiEthics";
 import { seededDerangement, seededShuffle } from "@/lib/lessons/shuffle";
 import { cn } from "@/lib/utils";
 

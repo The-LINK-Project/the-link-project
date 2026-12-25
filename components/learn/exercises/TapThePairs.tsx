@@ -106,33 +106,32 @@ export function TapThePairs({
     };
 
     return (
-        <div className="flex gap-3">
-            <div className="flex flex-1 flex-col gap-3">
-                {terms.map((pair) => (
-                    <Tile
-                        key={pair.id}
-                        label={pair.term}
-                        block
-                        className="flex-1"
-                        state={stateFor("term", pair.id)}
-                        disabled={locked || !!wrongPair}
-                        onPress={() => tap("term", pair.id)}
-                    />
-                ))}
-            </div>
-            <div className="flex flex-1 flex-col gap-3">
-                {meanings.map((pair) => (
-                    <Tile
-                        key={pair.id}
-                        label={localized(pair.meaning)}
-                        block
-                        className="flex-1"
-                        state={stateFor("meaning", pair.id)}
-                        disabled={locked || !!wrongPair}
-                        onPress={() => tap("meaning", pair.id)}
-                    />
-                ))}
-            </div>
+        // Filled down the left column, then the right, so the reading order is all
+        // the terms then all the meanings. A row is as tall as the longer of its two.
+        <div
+            className="grid grid-flow-col grid-cols-2 gap-3"
+            style={{ gridTemplateRows: `repeat(${pairs.length}, auto)` }}
+        >
+            {terms.map((pair) => (
+                <Tile
+                    key={pair.id}
+                    label={pair.term}
+                    block
+                    state={stateFor("term", pair.id)}
+                    disabled={locked || !!wrongPair}
+                    onPress={() => tap("term", pair.id)}
+                />
+            ))}
+            {meanings.map((pair) => (
+                <Tile
+                    key={`meaning-${pair.id}`}
+                    label={localized(pair.meaning)}
+                    block
+                    state={stateFor("meaning", pair.id)}
+                    disabled={locked || !!wrongPair}
+                    onPress={() => tap("meaning", pair.id)}
+                />
+            ))}
         </div>
     );
 }

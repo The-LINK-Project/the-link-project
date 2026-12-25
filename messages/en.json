@@ -10,7 +10,8 @@
         "header2": "AI-powered lessons built for the real world.",
         "name": "The LINK Project",
         "award": "Young Aurora Award Winners · $10,000 Grant",
-        "altDashboard": "The LINK Project dashboard, with a lesson in progress and the list of lessons"
+        "altDashboard": "The LINK Project dashboard, with a lesson in progress and the list of lessons",
+        "workshopSurvey": "Workshop survey"
     },
     "getstartedbutton": {
         "start": "Start Learning Now!"
@@ -19,34 +20,6 @@
         "tellUs": "TELL US WHAT YOU THINK",
         "makeBetter": "Help Make The LINK Project Better",
         "shareIdeas": "Share Your Ideas"
-    },
-    "lessoninput": {
-        "cancel": "Cancel recording",
-        "loading": "Loading...",
-        "recording": "Recording...",
-        "ready": "Ready to record",
-        "hear": "Hear your recording",
-        "stoprecording": "Stop recording",
-        "speak": "Click this to speak"
-    },
-    "lessonmodal": {
-        "actualcomplete": "Complete",
-        "complete": "Lesson Complete!",
-        "congrats": "Congratulations! You've successfully completed all lesson objectives.",
-        "objectivesdone": "Objectives Completed",
-        "returnbutton": "Return to Dashboard",
-        "takequiz": "Take the Quiz"
-    },
-    "lessonnotstarted": {
-        "ready": "Ready to start your lesson!",
-        "clickmicrophone": "Click the microphone below to begin speaking"
-    },
-    "lesson": {
-        "processing": "Processing your response...",
-        "testknowledge": "Already know this? Test your knowledge with this quiz!",
-        "errortranscription": "We couldn't hear that clearly. Please try recording again.",
-        "errorresponse": "Something went wrong. Please try again.",
-        "dismiss": "Dismiss"
     },
     "problemsection": {
         "part1body": "You may know the words, but saying them at work or in daily life can still feel stressful.",
@@ -119,75 +92,14 @@
         "placeholderName": "Name",
         "placeholderEmail": "Email",
         "placeholderMessage": "Message",
-        "submitButton": "Submit"
+        "submitButton": "Submit",
+        "sending": "Sending…",
+        "sent": "Message sent. Thank you!",
+        "failed": "Your message wasn't sent. Check your internet and try again."
     },
     "dashboard": {
         "headerCall": "Your Learning Journey",
-        "headerCall2": "Continue where you left off or start a new lesson:",
-        "viewResultsButton": "View Results",
-        "beginnerTab": "Beginner",
-        "intermediateTab": "Intermediate",
-        "advancedTab": "Advanced",
-        "gamesTitle": "Games",
-        "gamesSubtitle": "Practice English with fun games:",
-        "wordMatchDescription": "Tap two cards that match",
-        "pictureStoryDescription": "Look at the pictures and pick the right sentence",
-        "playButton": "Play",
-        "conversationTitle": "Conversation lessons",
-        "conversationSubtitle": "Talk through a topic with the AI tutor."
-    },
-    "quizMain": {
-        "badge": "Interactive Quiz",
-        "headerCall": "Test your knowledge and track your progress",
-        "noQuizTitle": "No quiz for this lesson yet",
-        "noQuizDescription": "This lesson doesn't have a quiz. Head back to the lesson to keep practicing.",
-        "backToLesson": "Back to lesson"
-    },
-    "resultspage": {
-        "headerTitle": "Quiz Results",
-        "headerCall": "Track your learning progress and performance",
-        "showing": "Showing",
-        "result": "result",
-        "keepPractice": "Keep practicing to improve your scores!"
-    },
-    "quizResults": {
-        "columnDate": "Date & Time",
-        "columnQuiz": "Quiz Title",
-        "columnScore": "Score",
-        "columnGrade": "Grade"
-    },
-    "quizNoResults": {
-        "info1": "No results yet",
-        "info2": "Complete your first quiz to see your results here",
-        "info3": "Take a Quiz"
-    },
-    "quizStats": {
-        "statHighest": "Highest Score",
-        "statAverage": "Average Score",
-        "statQuizzes": "Quizzes Completed"
-    },
-    "quizComplete": {
-        "quizComplete": "Quiz Complete!",
-        "youscored": "You scored",
-        "outof": "out of",
-        "numberCorrect": "questions correctly",
-        "encouragement1": "Outstanding performance!",
-        "encouragement2": "Great job! Keep it up!",
-        "encouragement3": "Good effort! Room for improvement",
-        "encouragement4": "Keep studying and try again!",
-        "seeResults": "See All Quiz Results",
-        "backButton": "Back to Previous Lesson",
-        "nextButton": "Next Lesson"
-    },
-    "quizIncomplete": {
-        "cannotSubmitButton": "Answer All Questions",
-        "canSubmitButton": "Submit Quiz",
-        "submittingButton": "Submitting...",
-        "submitError": "Something went wrong submitting your quiz. Please try again."
-    },
-    "quizProgressBar": {
-        "title": "Progress",
-        "answered": "answered"
+        "headerCall2": "Continue where you left off or start a new lesson:"
     },
     "faq": {
         "q1": "What is the LINK Project?",
@@ -462,5 +374,27 @@
             "appreciation-filming": "Ambassadors watch the opening of the appreciation day",
             "appreciation-volunteer": "Volunteers and ambassadors gather for the day of thanks"
         }
+    },
+    "nav": {
+        "home": "Home",
+        "contact": "Contact",
+        "about": "About Us",
+        "outreach": "Community Outreach",
+        "outreachShort": "Outreach",
+        "dashboard": "Dashboard",
+        "signUp": "Sign up",
+        "signIn": "Sign in",
+        "menu": "Menu",
+        "language": "Language: {name}"
+    },
+    "notFound": {
+        "title": "Page not found",
+        "body": "This page doesn't exist. It may have moved.",
+        "back": "Back to home"
+    },
+    "errorPage": {
+        "title": "Something went wrong",
+        "body": "Please try again later, or go back to the home page.",
+        "back": "Back to home"
     }
 }

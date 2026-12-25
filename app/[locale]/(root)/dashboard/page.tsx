@@ -53,9 +53,8 @@ const DashboardPage = async () => {
 
             {/* The lessons, the same as the mobile app's Home: what was left
                 unfinished, every lesson and where it stands, and the daily mix.
-                The older conversation lessons, games and results are kept at
-                /legacy, unlinked. The cards' titles come with the page, in
-                the learner's language only (see lib/lessons/pageCopy.ts). */}
+                The cards' titles come with the page, in the learner's
+                language only (see lib/lessons/pageCopy.ts). */}
             <LessonCopyProvider copy={dashboardCopy(locale)}>
                 <LessonHome userId={userId} />
             </LessonCopyProvider>

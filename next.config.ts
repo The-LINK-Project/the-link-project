@@ -31,24 +31,19 @@ const nextConfig: NextConfig = {
             },
         ];
     },
-    // The older conversation lessons, games and quiz results now live under
-    // /legacy, unlinked. Old bookmarks and shared links still reach them.
+    // The first version of the lessons, games and quiz results is gone. Old
+    // bookmarks and shared links to it open the lessons there are now.
     // Temporary (307), so the old addresses can be given to something else.
     async redirects() {
-        const locale = ":locale(bn|ta|bu|fi|in|en)";
-        // Redirects run before files in public/ are served, and the games'
-        // pictures live in public/games/icons, so that folder is left alone.
-        const rest = ":path((?!icons(?:/|$)).*)";
-        return ["learn", "games", "results"].flatMap((section) => [
-            { source: `/${section}`, destination: `/legacy/${section}`, permanent: false },
-            { source: `/${section}/${rest}`, destination: `/legacy/${section}/:path`, permanent: false },
-            { source: `/${locale}/${section}`, destination: `/:locale/legacy/${section}`, permanent: false },
+        const old = "(learn|games|results|legacy)";
+        return [
+            { source: `/:section${old}/:path*`, destination: "/dashboard", permanent: false },
             {
-                source: `/${locale}/${section}/${rest}`,
-                destination: `/:locale/legacy/${section}/:path`,
+                source: `/:locale(bn|ta|bu|fi|in|en)/:section${old}/:path*`,
+                destination: "/:locale/dashboard",
                 permanent: false,
             },
-        ]);
+        ];
     },
 };
 

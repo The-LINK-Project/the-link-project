@@ -51,9 +51,7 @@ vi.mock("next/headers", () => ({
 }));
 
 // No real model calls, whatever an action does
-delete process.env.GEMINI_KEY;
 delete process.env.GEMINI_API_KEY;
-delete process.env.OPENAI_API_KEY;
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -198,8 +196,15 @@ describe("server actions", () => {
     beforeEach(seedVictim);
 
     it("finds the actions to test", () => {
-        expect(files.length).toBeGreaterThan(5);
-        expect(actions.length).toBeGreaterThan(20);
+        expect(files.map((file) => path.basename(file))).toEqual(
+            expect.arrayContaining([
+                "chatbot.actions.ts",
+                "learnerProgress.actions.ts",
+                "survey.actions.ts",
+                "user.actions.ts",
+            ]),
+        );
+        expect(actions.length).toBeGreaterThan(10);
     });
 
     it("write nothing and reveal nothing for a signed-out stranger", async () => {

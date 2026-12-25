@@ -27,6 +27,21 @@ const publicRoutePatterns = [
 const isPublicPath = (path: string) =>
     publicRoutePatterns.some((pattern) => pattern.test(path));
 
+// The first part of every address that needs signing in (and /admin, below).
+// Any other address isn't a page, so someone signed out is shown "not found"
+// for it rather than asked to sign in. A new page left off this list does the
+// same: tests/site-addresses.test.ts checks that none is.
+const signedInSections = new Set([
+    "dashboard",
+    "ethics",
+    "homefgsurvey",
+    "lessons",
+    "mwcsurvey",
+    "survey",
+]);
+
+const isUnknownPath = (path: string) => !signedInSections.has(path.split("/")[1]);
+
 const isAdminPath = (path: string) =>
     path === "/admin" || path.startsWith("/admin/");
 
@@ -95,7 +110,7 @@ function route(req: NextRequest): Routed {
 
 // API routes and Next.js internals. Static assets are excluded by the matcher
 // below — never short-circuit on a bare "." here, since a dot can be injected
-// into any dynamic segment (e.g. /en/learn/1./quiz).
+// into any dynamic segment (e.g. /en/lessons/1.).
 const isInternalPath = (pathname: string) =>
     pathname.startsWith("/api/") || pathname.startsWith("/_next/") || pathname.startsWith("/_vercel/");
 
@@ -127,6 +142,13 @@ const withClerk = clerkMiddleware(async (auth, req: NextRequest) => {
         }
     } else if (!isPublicPath(normalizedPath)) {
         const { userId } = await auth();
+        if (!userId && isUnknownPath(normalizedPath)) {
+            // Served as an address that can never be a page, whatever was asked
+            // for, so this lets nobody into anything (app/[locale]/[...rest])
+            // The status is set here because loading.tsx has the page start
+            // sending, as a 200, before it finds there is nothing to show.
+            return NextResponse.rewrite(new URL(`/${locale}/not-found`, req.url), { status: 404 });
+        }
         if (!userId) {
             // Sign in, the dashboard included: someone signed out there is
             // most likely coming back, and progress belongs to the account

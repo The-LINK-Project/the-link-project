@@ -22,7 +22,7 @@ import type { LessonIcon } from "@/lib/lessons/icons";
 import { cn } from "@/lib/utils";
 
 /** One picture per lesson, so a learner can find the lesson without reading. */
-export const LESSON_ICONS: Record<LessonIcon, LucideIcon> = {
+const LESSON_ICONS: Record<LessonIcon, LucideIcon> = {
     train: TrainFront,
     clinic: Stethoscope,
     food: Utensils,

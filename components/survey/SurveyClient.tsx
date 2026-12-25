@@ -9,6 +9,7 @@ import {
     submitSurvey,
 } from "@/lib/actions/survey.actions";
 import { getSurveyQuestions } from "@/constants/survey/feedbackSurvey";
+import { answerText } from "@/lib/surveyAnswer";
 import {
     clearSurveyDraft,
     readSurveyDraft,
@@ -33,57 +34,6 @@ type SurveyClientProps = {
 };
 
 type Screen = "consent" | "questions" | "review" | "done";
-
-/** Human-readable answer for the review screen. Null means skipped. */
-function answerSummary(
-    question: SurveyQuestion,
-    answer: SurveyAnswer | undefined,
-): string | null {
-    if (!answer) return null;
-    switch (question.kind) {
-        case "single": {
-            if (answer.kind !== "single") return null;
-            const option = question.options.find(
-                (item) => item.value === answer.value,
-            );
-            if (!option) return null;
-            return option.isOther && answer.otherText
-                ? `${option.label}: ${answer.otherText}`
-                : option.label;
-        }
-        case "scale": {
-            if (answer.kind !== "scale") return null;
-            return question.labels[answer.value - 1] ?? null;
-        }
-        case "rating": {
-            if (answer.kind !== "rating") return null;
-            return String(answer.value);
-        }
-        case "multi": {
-            if (answer.kind !== "multi" || answer.values.length === 0)
-                return null;
-            return answer.values
-                .map((value) => {
-                    const option = question.options.find(
-                        (item) => item.value === value,
-                    );
-                    if (!option) return value;
-                    return option.isOther && answer.otherText
-                        ? `${option.label}: ${answer.otherText}`
-                        : option.label;
-                })
-                .join(", ");
-        }
-        case "split": {
-            if (answer.kind !== "split") return null;
-            return `${question.leftLabel}: ${answer.left} ${question.unit} · ${question.rightLabel}: ${answer.right} ${question.unit}`;
-        }
-        case "text": {
-            if (answer.kind !== "text" || !answer.text.trim()) return null;
-            return answer.text;
-        }
-    }
-}
 
 export default function SurveyClient({
     survey,
@@ -463,7 +413,7 @@ export default function SurveyClient({
                             </h2>
                             <ul className="space-y-3">
                                 {section.questions.map((question) => {
-                                    const summary = answerSummary(
+                                    const summary = answerText(
                                         question,
                                         answers[question.id],
                                     );

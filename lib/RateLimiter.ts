@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { RateLimiterAbstract, RateLimiterMongo } from "rate-limiter-flexible";
 import { connectToDatabase } from "@/lib/database";
 
-// These limiters guard the project's Gemini / OpenAI bill on two dimensions:
+// These limiters guard the project's Gemini bill on two dimensions:
 //
 //  ip    — per-network-origin, per-minute. Checked first, because it is the
 //          cheapest rejection and the one an attacker cannot mint for free.
@@ -19,7 +19,7 @@ import { connectToDatabase } from "@/lib/database";
 // so sustained low-rate use is unbounded — one account held at the per-minute
 // limit all day is ~28,800 lesson turns. Watch provider spend, and add a
 // "day" spec below (e.g. { points: 300, duration: 86400 }) if that shows up.
-type LimiterType = "chatbot" | "conversation" | "tutor" | "practice";
+type LimiterType = "chatbot" | "tutor" | "practice";
 
 // IP ceilings are deliberately generous. This app's learners sit in dorms,
 // workshops and community centres behind shared wifi and carrier-grade NAT,
@@ -27,9 +27,7 @@ type LimiterType = "chatbot" | "conversation" | "tutor" | "practice";
 // stop a scripted single-origin flood, not to pace a classroom.
 const LIMIT_SPECS = {
     "ip:chatbot": { points: 120, duration: 60 },
-    "ip:conversation": { points: 240, duration: 60 },
     "user:chatbot": { points: 5, duration: 60 },
-    "user:conversation": { points: 20, duration: 60 },
     // Speaking practice: each turn is several model calls, so it gets the
     // same small per-learner budget the mobile API gives it.
     "ip:tutor": { points: 240, duration: 60 },

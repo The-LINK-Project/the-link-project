@@ -10,7 +10,6 @@ process.env.MONGODB_URI = mongo.getUri();
 
 // Nothing under test may reach a real database or service: no .env.local, and
 // no network at all
-vi.mock("dotenv", () => ({ config: () => ({ parsed: {} }) }));
 if (
     !/^mongodb:\/\/(127\.0\.0\.1|localhost):\d+\//.test(process.env.MONGODB_URI)
 ) {

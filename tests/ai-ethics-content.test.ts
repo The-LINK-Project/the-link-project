@@ -12,7 +12,7 @@ import {
     ETHICS_TAKEAWAYS,
     ETHICS_WORDS,
     ethicsScore,
-} from "@/constants/games/aiEthics";
+} from "@/constants/aiEthics";
 import { seededDerangement, seededShuffle } from "@/lib/lessons/shuffle";
 
 // The game is played by people reading at a basic level, on a laptop, with no

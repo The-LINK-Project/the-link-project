@@ -3,18 +3,9 @@
 import { BookOpen, Check, Mic } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import type { LessonStatus } from "@/lib/progress/model";
 import { cn } from "@/lib/utils";
 
 type StageState = "todo" | "current" | "done";
-
-/** Which of a lesson's two stages are behind the learner, and which is next. */
-export function stagesOf(status: LessonStatus): { learn: StageState; speak: StageState } {
-    if (status.finished === "done") return { learn: "done", speak: "done" };
-    if (status.finished === "learned") return { learn: "done", speak: "current" };
-    // A talk opened from a link, with no exercises on record, is still a start.
-    return { learn: status.run ? "current" : "todo", speak: status.talk ? "current" : "todo" };
-}
 
 const PALETTE: Record<StageState, string> = {
     todo: "bg-white text-lesson-muted border-lesson-border",

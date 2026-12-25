@@ -3,18 +3,13 @@ import { Schibsted_Grotesk, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/shared/Header";
 import { Analytics } from "@vercel/analytics/react";
-import {
-    ClerkProvider,
-    SignInButton,
-    SignedIn,
-    SignedOut,
-    UserButton,
-} from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/nextjs";
 import ChatbotLauncher from "@/components/chatbot/ChatbotLauncher";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
+import { LANGUAGE_TAGS, routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/site";
 
 // Landing page typography: Schibsted Grotesk for display headings and
 // Nunito Sans for body copy, exposed as CSS variables and consumed via the
@@ -31,7 +26,7 @@ const nunitoSans = Nunito_Sans({
 });
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://thelinkproject.org"),
+    metadataBase: new URL(SITE_URL),
     title: "The LINK Project | AI English Lessons for Migrant Workers",
     description:
         "English learning resources for migrant workers in Singapore through a personalized AI voice assistant",
@@ -50,7 +45,7 @@ export const metadata: Metadata = {
         title: "The LINK Project | AI English Lessons for Migrant Workers",
         description:
             "English learning resources for migrant workers in Singapore through a personalized AI voice assistant",
-        url: "https://thelinkproject.org",
+        url: SITE_URL,
         siteName: "The LINK Project",
         images: [
             {
@@ -79,14 +74,9 @@ export function generateStaticParams() {
 // on the server and are unaffected. If a client component starts using a new
 // namespace, add it here — otherwise it will throw MISSING_MESSAGE at runtime.
 const CLIENT_MESSAGE_NAMESPACES = [
-    "lesson",
-    "lessoninput",
-    "lessonmodal",
-    "lessonnotstarted",
+    "nav",
+    "errorPage",
     "contactUs",
-    "quizComplete",
-    "quizIncomplete",
-    "quizProgressBar",
     "lessons",
     "speaking",
     "ethics",
@@ -128,7 +118,7 @@ export default async function RootLayout({
             signInFallbackRedirectUrl="/dashboard"
             signUpFallbackRedirectUrl="/dashboard"
         >
-            <html lang={locale}>
+            <html lang={LANGUAGE_TAGS[locale]}>
                 {/* The container classes live on a wrapper div, NOT on body:
                     dialog scroll-locking injects margin/padding styles onto
                     body, which fights mx-auto and squishes the whole page */}

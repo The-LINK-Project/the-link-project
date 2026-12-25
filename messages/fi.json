@@ -1,8 +1,8 @@
 {
     "objectives": {
-        "item1": "Real-world English",
-        "item2": "Contextualised for Singapore",
-        "item3": "Learn beyond vocabulary"
+        "item1": "Ingles para sa totoong buhay",
+        "item2": "Iniakma para sa Singapore",
+        "item3": "Higit pa sa bokabularyo"
     },
     "herosection": {
         "getstartedbutton": "Magsimula ng Pag-aaral Ngayon!",
@@ -10,7 +10,8 @@
         "header2": "Mga aralin na may AI-powered na ginawa para sa totoong mundo.",
         "name": "Ang LINK Project",
         "award": "Mga Nagwagi ng Young Aurora Award · $10,000 na Grant",
-        "altDashboard": "Dashboard ng LINK Project, may araling kasalukuyang ginagawa at listahan ng mga aralin"
+        "altDashboard": "Dashboard ng LINK Project, may araling kasalukuyang ginagawa at listahan ng mga aralin",
+        "workshopSurvey": "Survey ng workshop"
     },
     "getstartedbutton": {
         "start": "Magsimula ng Pag-aaral Ngayon!"
@@ -19,34 +20,6 @@
         "tellUs": "Ipaalam sa Amin ang Iyong Opinyon",
         "makeBetter": "Tumulong na gawing mas mabuti ang LINK Project",
         "shareIdeas": "Ibahagi ang Iyong mga Ideya"
-    },
-    "lessoninput": {
-        "cancel": "I-cancel ang pag-record",
-        "loading": "Naglo-load...",
-        "recording": "Nagre-record...",
-        "ready": "Handa nang mag-record",
-        "hear": "Pakinggan ang iyong recording",
-        "stoprecording": "Ihinto ang pag-record",
-        "speak": "I-click ito para magsalita"
-    },
-    "lessonmodal": {
-        "actualcomplete": "Tapos na",
-        "complete": "Tapos na ang Aralin!",
-        "congrats": "Binabati kita! Matagumpay mong natapos ang lahat ng layunin ng aralin.",
-        "objectivesdone": "Tapos na ang mga Layunin",
-        "returnbutton": "Bumalik sa Dashboard",
-        "takequiz": "Kumuha ng Quiz"
-    },
-    "lessonnotstarted": {
-        "ready": "Handa nang simulan ang iyong aralin!",
-        "clickmicrophone": "I-click ang mikropono sa ibaba upang magsimula ng magsalita"
-    },
-    "lesson": {
-        "processing": "Pinoproseso ang iyong sagot...",
-        "testknowledge": "Alam mo na ba ito? Subukan ang iyong kaalaman gamit ang quiz na ito!",
-        "errortranscription": "Hindi namin narinig nang malinaw. Pakisubukang mag-record muli.",
-        "errorresponse": "May naganap na problema. Pakisubukan muli.",
-        "dismiss": "Isara"
     },
     "problemsection": {
         "part1body": "Maaaring alam mo ang mga salita, pero nakaka-stress pa rin itong sabihin sa trabaho o sa araw-araw na buhay.",
@@ -119,75 +92,14 @@
         "placeholderName": "Pangalan",
         "placeholderEmail": "Email",
         "placeholderMessage": "Mensahe",
-        "submitButton": "Isumite"
+        "submitButton": "Isumite",
+        "sending": "Ipinapadala…",
+        "sent": "Naipadala na ang mensahe. Salamat!",
+        "failed": "Hindi naipadala ang mensahe. Tingnan ang internet at subukan ulit."
     },
     "dashboard": {
         "headerCall": "Ang Iyong Paglalakbay sa Pagkatuto",
-        "headerCall2": "Magpatuloy kung saan ka tumigil o magsimula ng bagong aralin:",
-        "viewResultsButton": "Tingnan ang mga Resulta",
-        "beginnerTab": "Nagsisimula",
-        "intermediateTab": "Katamtamang Antas",
-        "advancedTab": "Mataas na Antas",
-        "gamesTitle": "Mga Laro",
-        "gamesSubtitle": "Magsanay ng English gamit ang masasayang laro:",
-        "wordMatchDescription": "Pindutin ang dalawang card na magkatugma",
-        "pictureStoryDescription": "Tingnan ang mga larawan at piliin ang tamang pangungusap",
-        "playButton": "Maglaro",
-        "conversationTitle": "Mga aralin sa pag-uusap",
-        "conversationSubtitle": "Makipag-usap sa AI tutor tungkol sa isang paksa."
-    },
-    "quizMain": {
-        "badge": "Interaktibong Pagsusulit",
-        "headerCall": "Subukan ang iyong kaalaman at subaybayan ang iyong progreso",
-        "noQuizTitle": "Wala pang quiz para sa araling ito",
-        "noQuizDescription": "Walang quiz ang araling ito. Bumalik sa aralin para magpatuloy sa pagsasanay.",
-        "backToLesson": "Bumalik sa aralin"
-    },
-    "resultspage": {
-        "headerTitle": "Mga Resulta ng Quiz",
-        "headerCall": "Subaybayan ang iyong progreso sa pagkatuto at pagganap",
-        "showing": "Ipinapakita",
-        "result": "resulta",
-        "keepPractice": "Patuloy na magsanay upang mapabuti ang iyong mga marka!"
-    },
-    "quizResults": {
-        "columnDate": "Petsa at Oras",
-        "columnQuiz": "Pamagat ng Quiz",
-        "columnScore": "Marka",
-        "columnGrade": "Grado"
-    },
-    "quizNoResults": {
-        "info1": "Wala pang resulta",
-        "info2": "Kumpletuhin ang iyong unang quiz upang makita ang iyong mga resulta dito",
-        "info3": "Kumuha ng Quiz"
-    },
-    "quizStats": {
-        "statHighest": "Pinakamataas na Marka",
-        "statAverage": "Karaniwang Marka",
-        "statQuizzes": "Mga Kumpletadong Quiz"
-    },
-    "quizComplete": {
-        "quizComplete": "Tapos na ang Quiz!",
-        "youscored": "Nakakuha ka ng",
-        "outof": "sa",
-        "numberCorrect": "mga tamang tanong",
-        "encouragement1": "Napakahusay na pagganap!",
-        "encouragement2": "Magaling na trabaho! Ituloy mo lang!",
-        "encouragement3": "Magandang pagsusumikap! May espasyo para sa pagpapabuti",
-        "encouragement4": "Patuloy na mag-aral at subukan muli!",
-        "seeResults": "Tingnan ang Lahat ng Mga Resulta ng Quiz",
-        "backButton": "Bumalik sa Nakaraang Aralin",
-        "nextButton": "Susunod na Aralin"
-    },
-    "quizIncomplete": {
-        "cannotSubmitButton": "Sagutin Lahat ng mga Tanong",
-        "canSubmitButton": "Isumite ang Quiz",
-        "submittingButton": "Isinusumite...",
-        "submitError": "May naganap na problema sa pagsusumite ng iyong quiz. Pakisubukan muli."
-    },
-    "quizProgressBar": {
-        "title": "Progreso",
-        "answered": "nasagot"
+        "headerCall2": "Magpatuloy kung saan ka tumigil o magsimula ng bagong aralin:"
     },
     "faq": {
         "q1": "Ano ang LINK Project?",
@@ -462,5 +374,27 @@
             "appreciation-filming": "Pinapanood ng mga ambassador ang pagbubukas ng Appreciation Day",
             "appreciation-volunteer": "Nagtipon ang mga boluntaryo at ambassador para sa araw ng pasasalamat"
         }
+    },
+    "nav": {
+        "home": "Home",
+        "contact": "Contact",
+        "about": "Tungkol sa Amin",
+        "outreach": "Komunidad",
+        "outreachShort": "Komunidad",
+        "dashboard": "Dashboard",
+        "signUp": "Sign up",
+        "signIn": "Sign in",
+        "menu": "Menu",
+        "language": "Wika: {name}"
+    },
+    "notFound": {
+        "title": "Hindi makita ang page",
+        "body": "Wala ang page na ito. Maaaring inilipat na ito.",
+        "back": "Bumalik sa home"
+    },
+    "errorPage": {
+        "title": "May nangyaring mali",
+        "body": "Subukan ulit mamaya, o bumalik sa home.",
+        "back": "Bumalik sa home"
     }
 }

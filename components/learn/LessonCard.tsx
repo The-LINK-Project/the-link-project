@@ -12,8 +12,6 @@ import { cn } from "@/lib/utils";
 
 import { Medallion, STAGE_COLORS } from "./Medallion";
 
-export { LESSON_ICONS } from "./Medallion";
-
 type Props = {
     lesson: Lesson;
     status: LessonStatus;

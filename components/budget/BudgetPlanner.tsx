@@ -489,8 +489,8 @@ export default function BudgetPlanner() {
                     <span className="inline-flex items-center gap-1.5 text-(--b-soft)">
                         Not counted
                         <Tip label="What isn't counted">
-                            Google Play ({money(GOOGLE_PLAY_ONE_TIME)}, paid), GitHub (free), recording new
-                            lesson audio (cents), and the unlinked legacy lessons.
+                            Google Play ({money(GOOGLE_PLAY_ONE_TIME)}, paid), GitHub (free), and recording
+                            new lesson audio (cents).
                         </Tip>
                     </span>
                 </footer>

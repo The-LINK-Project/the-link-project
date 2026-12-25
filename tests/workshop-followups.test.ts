@@ -58,6 +58,10 @@ describe("the options of an exercise shown again after a miss", () => {
                 const seed = `ex-${n}`;
                 const first = seededShuffle(items, seed);
                 const again = retryOrder(first, seed, true);
+                // No option where it was, so a miss is not put right by position
+                if (new Set(first).size === first.length) {
+                    again.forEach((item, i) => expect(item).not.toBe(first[i]));
+                }
                 expect(again).not.toEqual(first);
                 expect([...again].sort()).toEqual([...first].sort());
                 expect(retryOrder(first, seed, true)).toEqual(again);

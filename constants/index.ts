@@ -1,27 +1,28 @@
 export const navLinks = [
     {
-        name: "Home",
+        // Its name is nav.home in messages/, and so on
+        key: "home",
         route: "/",
     },
     {
-        name: "Contact",
+        key: "contact",
         route: "/contact",
     },
     {
-        name: "About Us",
+        key: "about",
         route: "/about",
     },
     {
-        name: "Community Outreach",
+        key: "outreach",
         // What the header shows on screens too narrow for the full name
-        shortName: "Outreach",
+        shortKey: "outreachShort",
         route: "/outreach",
     },
     {
-        name: "Dashboard",
+        key: "dashboard",
         route: "/dashboard",
     },
-];
+] as const;
 
 export const frequentlyAskedQuestions = [
     { questionKey: "q1", answerKey: "a1" },
@@ -67,8 +68,3 @@ export const migrantsDayPhotos = [
     "/assets/events/migrants-day/photo-6.jpg",
     "/assets/events/migrants-day/photo-7.jpg",
 ];
-
-export const defaultConvoHistory = {
-    role: "User",
-    message: "Hello",
-};

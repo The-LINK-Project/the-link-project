@@ -416,6 +416,30 @@ describe("Clerk webhook", () => {
         expect(await LearnerProgress.countDocuments()).toBe(0);
     });
 
+    // The first version of the lessons, quizzes and games has no code left, but
+    // its rows are still in the database
+    it("deletes what the user did in the retired lessons and games, and nobody else's", async () => {
+        const user = clerkUser("user_A", { email: "a@x.com" });
+        signIn(user);
+        const { _id } = await ensureUser();
+        const mine = new mongoose.Types.ObjectId(String(_id));
+        const theirs = new mongoose.Types.ObjectId();
+        const retired = ["lessonprogresses", "quizresults", "wordmatchresults", "picturestoryresults"].map(
+            (name) => mongoose.connection.db!.collection(name),
+        );
+        for (const collection of retired) {
+            await collection.insertMany([{ userId: mine }, { userId: theirs }]);
+        }
+
+        await deliver("user.deleted", { id: "user_A", deleted: true });
+
+        for (const collection of retired) {
+            expect((await collection.find().toArray()).map((row) => String(row.userId))).toEqual([
+                String(theirs),
+            ]);
+        }
+    });
+
     it("rejects a forged request", async () => {
         const response = await clerkWebhook(
             new Request("http://localhost/api/webhook/clerk", {

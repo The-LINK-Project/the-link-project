@@ -28,7 +28,7 @@ function getVerifiedPrimaryEmail(user: User): string | undefined {
  * auth() throws when Clerk's middleware hasn't seen the request. The matcher
  * only skips paths ending in a file extension (so assets in public/ load), and
  * no page has one, so such a request is for a page that doesn't exist:
- * /en/legacy/learn/1.json would otherwise be a 500.
+ * /en/lessons/1.json would otherwise be a 500.
  */
 async function sessionOrNotFound() {
   let session: Awaited<ReturnType<typeof auth>> | undefined;
@@ -94,10 +94,7 @@ export async function requireAdminAccess() {
   return user;
 }
 
-//Checks if the current user is an admin (without redirecting)
-//Useful for conditional rendering
-
-export async function isAdmin() {
+async function isAdmin() {
   try {
     const user = await getCachedCurrentUser();
 
@@ -109,12 +106,6 @@ export async function isAdmin() {
   } catch {
     return false;
   }
-}
-
-//Get the admin emails list
-
-export function getAdminEmails() {
-  return ADMIN_CONFIG.adminEmails;
 }
 
 // Guard for admin-only server actions. Unlike requireAdminAccess it throws
