@@ -106,27 +106,26 @@ export function TapThePairs({
     };
 
     return (
+        // Equal rows, each tall enough for the longest text on either side
         <div className="flex gap-3">
-            <div className="flex flex-1 flex-col gap-3">
+            <div className="grid flex-1 auto-rows-fr gap-3">
                 {terms.map((pair) => (
                     <Tile
                         key={pair.id}
                         label={pair.term}
                         block
-                        className="flex-1"
                         state={stateFor("term", pair.id)}
                         disabled={locked || !!wrongPair}
                         onPress={() => tap("term", pair.id)}
                     />
                 ))}
             </div>
-            <div className="flex flex-1 flex-col gap-3">
+            <div className="grid flex-1 auto-rows-fr gap-3">
                 {meanings.map((pair) => (
                     <Tile
                         key={pair.id}
                         label={localized(pair.meaning)}
                         block
-                        className="flex-1"
                         state={stateFor("meaning", pair.id)}
                         disabled={locked || !!wrongPair}
                         onPress={() => tap("meaning", pair.id)}
