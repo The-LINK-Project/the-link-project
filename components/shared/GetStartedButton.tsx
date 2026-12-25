@@ -1,14 +1,16 @@
 import React from "react";
 import { Button } from "../ui/button";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 // Sign up for someone new, their lessons for anyone signed in (see /start).
 const GetStartedButton = () => {
+    const t = useTranslations("getstartedbutton");
     return (
         <Link href="/start">
-            <Button className="h-auto cursor-pointer gap-2 rounded-lg bg-ink px-10 py-3.5 text-base font-semibold text-white transition-transform duration-500 hover:scale-105 hover:bg-ink/90">
-                Start Learning Now!
+            <Button className="h-auto max-w-full cursor-pointer gap-2 whitespace-normal rounded-lg bg-ink px-6 py-3.5 sm:px-10 text-base font-semibold text-white transition-transform duration-500 hover:scale-105 hover:bg-ink/90">
+                {t("start")}
                 <ArrowRight className="!h-4 !w-4" strokeWidth={2.5} />
             </Button>
         </Link>

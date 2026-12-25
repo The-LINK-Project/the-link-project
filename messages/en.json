@@ -10,7 +10,8 @@
         "header2": "AI-powered lessons built for the real world.",
         "name": "The LINK Project",
         "award": "Young Aurora Award Winners · $10,000 Grant",
-        "altDashboard": "The LINK Project dashboard, with a lesson in progress and the list of lessons"
+        "altDashboard": "The LINK Project dashboard, with a lesson in progress and the list of lessons",
+        "workshopSurvey": "Workshop survey"
     },
     "getstartedbutton": {
         "start": "Start Learning Now!"
@@ -119,7 +120,10 @@
         "placeholderName": "Name",
         "placeholderEmail": "Email",
         "placeholderMessage": "Message",
-        "submitButton": "Submit"
+        "submitButton": "Submit",
+        "sending": "Sending…",
+        "sent": "Message sent. Thank you!",
+        "failed": "Your message wasn't sent. Check your internet and try again."
     },
     "dashboard": {
         "headerCall": "Your Learning Journey",
@@ -462,5 +466,27 @@
             "appreciation-filming": "Ambassadors watch the opening of the appreciation day",
             "appreciation-volunteer": "Volunteers and ambassadors gather for the day of thanks"
         }
+    },
+    "nav": {
+        "home": "Home",
+        "contact": "Contact",
+        "about": "About Us",
+        "outreach": "Community Outreach",
+        "outreachShort": "Outreach",
+        "dashboard": "Dashboard",
+        "signUp": "Sign up",
+        "signIn": "Sign in",
+        "menu": "Menu",
+        "language": "Language: {name}"
+    },
+    "notFound": {
+        "title": "Page not found",
+        "body": "This page doesn't exist. It may have moved.",
+        "back": "Back to home"
+    },
+    "errorPage": {
+        "title": "Something went wrong",
+        "body": "Please try again later, or go back to the home page.",
+        "back": "Back to home"
     }
 }
