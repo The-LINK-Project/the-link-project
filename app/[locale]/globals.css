@@ -14,8 +14,15 @@
 @custom-variant short (@media (max-height: 30rem));
 
 @theme inline {
-    --font-heading: var(--font-schibsted), "Schibsted Grotesk", sans-serif;
-    --font-body: var(--font-nunito), "Nunito Sans", sans-serif;
+    /* One typeface for the whole site (see layout.tsx). Bengali is before Tamil
+       because both have the full stop "।": the other way round, Bengali pages
+       would fetch the Tamil font for it. `font-heading` and
+       `font-body` say what a text is for; both are Geist. */
+    --font-sans:
+        var(--font-geist), var(--font-noto-bengali), var(--font-noto-tamil),
+        var(--font-noto-myanmar), sans-serif;
+    --font-heading: var(--font-sans);
+    --font-body: var(--font-sans);
     --color-ink: var(--ink);
     --color-ink-deep: var(--ink-deep);
     --color-ink-soft: var(--ink-soft);
@@ -72,7 +79,6 @@
     --color-input: var(--input);
     --color-ring: var(--ring);
 
-    --font-sans: var(--font-sans);
     --font-mono: var(--font-mono);
     --font-serif: var(--font-serif);
 
@@ -90,12 +96,8 @@
     --shadow-xl: var(--shadow-xl);
     --shadow-2xl: var(--shadow-2xl);
 
-    --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
-    --tracking-tight: calc(var(--tracking-normal) - 0.025em);
-    --tracking-normal: var(--tracking-normal);
-    --tracking-wide: calc(var(--tracking-normal) + 0.025em);
-    --tracking-wider: calc(var(--tracking-normal) + 0.05em);
-    --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+    /* For small capital labels, which need more air than Tailwind's 0.025em */
+    --tracking-wide: 0.05em;
 }
 
 :root {
@@ -128,7 +130,6 @@
     --border: #dfdfdf;
     --input: #f6f6f6;
     --ring: #72e3ad;
-    --font-sans: Outfit, sans-serif;
     --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     --font-mono: monospace;
     --radius: 0.5rem;
@@ -140,12 +141,15 @@
     --shadow-lg: 0px 1px 3px 0px hsl(0 0% 0% / 0.17), 0px 4px 6px -1px hsl(0 0% 0% / 0.17);
     --shadow-xl: 0px 1px 3px 0px hsl(0 0% 0% / 0.17), 0px 8px 10px -1px hsl(0 0% 0% / 0.17);
     --shadow-2xl: 0px 1px 3px 0px hsl(0 0% 0% / 0.43);
-    --tracking-normal: 0.025em;
     --spacing: 0.25rem;
 }
 
-body {
-    letter-spacing: var(--tracking-normal);
+/* Spacing letters out or in, as headings and labels do, breaks the line that
+   joins Bengali letters and pulls Tamil and Burmese marks off their letters. */
+:lang(bn),
+:lang(ta),
+:lang(my) {
+    letter-spacing: 0;
 }
 
 /* Full-bleed sections (w-screen, pulled out of the centred container) are

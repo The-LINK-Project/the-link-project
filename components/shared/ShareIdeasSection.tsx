@@ -19,7 +19,7 @@ const ShareIdeasSection = () => {
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#15301f]/70">
                     {t("tellUs")}
                 </p>
-                <h2 className="mb-8 font-heading text-4xl font-bold tracking-tight text-[#15301f] sm:text-5xl [&:lang(my)]:leading-[1.4]">
+                <h2 className="mb-8 text-balance font-heading text-4xl font-bold tracking-tight text-[#15301f] sm:text-5xl [&:lang(my)]:leading-[1.4]">
                     {t("makeBetter")}
                 </h2>
                 <Button
