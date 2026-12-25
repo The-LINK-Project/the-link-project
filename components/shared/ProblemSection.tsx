@@ -17,7 +17,7 @@ const ProblemSection = () => {
                 {/* The two things the sentence says are missing are the only
                     mint in the band. Burmese stacks its marks above and below
                     the line, so it needs more room between lines. */}
-                <h2 className="text-balance font-heading text-[clamp(1.75rem,10vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white [overflow-wrap:anywhere] lg:text-[clamp(3.5rem,8vw,5.5rem)] [&:lang(my)]:leading-[1.5]">
+                <h2 className="text-balance font-heading text-[clamp(1.75rem,10vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white [overflow-wrap:anywhere] lg:text-[clamp(3.5rem,8vw,5.5rem)] [&:lang(my)]:leading-[1.5]">
                     {t.rich("title", {
                         key: (chunks) => (
                             <span className="text-primary">{chunks}</span>

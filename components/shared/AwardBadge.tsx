@@ -11,15 +11,15 @@ const AwardBadge = () => {
     const t = useTranslations("herosection");
 
     return (
-        <div className="inline-flex items-center gap-3">
+        <div className="inline-flex items-center gap-2 sm:gap-2.5">
             <Image
                 src="/assets/young-aurora-icon.png"
                 alt="Young Aurora"
                 width={32}
                 height={32}
-                className="h-8 w-8 object-contain"
+                className="size-[22px] sm:size-[26px] object-contain"
             />
-            <span className="text-base font-semibold tracking-[0.004em] text-[#9a6a00] sm:text-lg">
+            <span className="text-balance text-[13.5px] font-semibold text-[#8a5f00] sm:text-[15px]">
                 {t("award")}
             </span>
         </div>

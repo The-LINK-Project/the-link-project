@@ -6,8 +6,7 @@ import { MenuIcon } from "lucide-react";
 import { navLinks } from "../../constants";
 import { Link } from "@/i18n/navigation";
 import { Button } from "../ui/button";
-import { UserButton, useAuth } from "@clerk/nextjs";
-import { SignedOut } from "@clerk/nextjs";
+import { SignedIn, SignedOut, UserButton, useAuth } from "@clerk/nextjs";
 import LocaleSwitcher from "./LocaleSwitcher";
 import { HeaderMenu, headerMenuEntry } from "./HeaderMenu";
 import { useTranslations } from "next-intl";
@@ -17,6 +16,10 @@ import { useTranslations } from "next-intl";
 // same on a 320px phone.
 const REACH = "relative after:absolute after:content-['']";
 const userButtonReach = { elements: { userButtonTrigger: `${REACH} after:-inset-2` } };
+
+// Plain text, so that Sign up is the one button
+const signInLink =
+    "inline-flex h-8 items-center whitespace-nowrap rounded-md font-semibold underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 const Header = () => {
     const t = useTranslations("nav");
@@ -45,7 +48,7 @@ const Header = () => {
                 />
                 {/* The short name on phones, and where the full menu first
                     shows and needs the room (lg to xl) */}
-                <h1 className="font-semibold text-sm sm:text-lg whitespace-nowrap">
+                <h1 className="font-bold tracking-tight text-sm sm:text-lg whitespace-nowrap">
                     {/* The smallest phones have room for the logo or the name */}
                     <span className="max-[359px]:hidden sm:hidden lg:inline xl:hidden">LINK</span>
                     <span className="hidden sm:inline lg:hidden xl:inline">
@@ -55,17 +58,19 @@ const Header = () => {
             </Link>
             
             {/* Desktop Navigation: from lg, as the links no longer fit a tablet */}
-            <div className="hidden lg:flex flex-row justify-center items-center gap-5 xl:gap-8 [&:not(:lang(en))]:gap-3">
-                <NavItems />
+            <NavItems className="hidden lg:flex" />
+            <div className="hidden lg:flex items-center gap-3">
                 <LocaleSwitcher />
-                <UserButton appearance={userButtonReach} />
+                <SignedIn>
+                    <UserButton appearance={userButtonReach} />
+                </SignedIn>
                 <SignedOut>
-                    <div className="flex gap-2">
-                        <Button asChild size="sm">
+                    <div className="flex items-center gap-1">
+                        <Link href="/sign-in" className={`${signInLink} px-3 text-sm`}>
+                            {t("signIn")}
+                        </Link>
+                        <Button asChild size="sm" className="h-9 px-4 font-semibold">
                             <Link href="/sign-up">{t("signUp")}</Link>
-                        </Button>
-                        <Button asChild size="sm">
-                            <Link href="/sign-in">{t("signIn")}</Link>
                         </Button>
                     </div>
                 </SignedOut>
@@ -74,14 +79,19 @@ const Header = () => {
             {/* Mobile Navigation */}
             <div className="flex lg:hidden items-center gap-2">
                 <LocaleSwitcher />
-                <UserButton appearance={userButtonReach} />
+                <SignedIn>
+                    <UserButton appearance={userButtonReach} />
+                </SignedIn>
                 <SignedOut>
-                    <div className="flex gap-1">
-                        <Button asChild size="sm" className={`text-xs px-2 ${REACH} after:inset-x-0 after:-inset-y-2`}>
+                    <div className="flex items-center gap-1">
+                        <Link
+                            href="/sign-in"
+                            className={`${signInLink} px-1.5 text-xs ${REACH} after:inset-x-0 after:-inset-y-2`}
+                        >
+                            {t("signIn")}
+                        </Link>
+                        <Button asChild size="sm" className={`text-xs px-2 font-semibold ${REACH} after:inset-x-0 after:-inset-y-2`}>
                             <Link href="/sign-up">{t("signUp")}</Link>
-                        </Button>
-                        <Button asChild size="sm" className={`text-xs px-2 ${REACH} after:inset-x-0 after:-inset-y-2`}>
-                            <Link href="/sign-in">{t("signIn")}</Link>
                         </Button>
                     </div>
                 </SignedOut>
