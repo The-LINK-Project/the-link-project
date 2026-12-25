@@ -94,10 +94,7 @@ export async function requireAdminAccess() {
   return user;
 }
 
-//Checks if the current user is an admin (without redirecting)
-//Useful for conditional rendering
-
-export async function isAdmin() {
+async function isAdmin() {
   try {
     const user = await getCachedCurrentUser();
 

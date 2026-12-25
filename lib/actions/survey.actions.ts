@@ -3,7 +3,7 @@
 import { connectToDatabase } from "@/lib/database";
 import SurveyResponse from "@/lib/database/models/surveyResponse.model";
 import { ensureUser } from "./user.actions";
-import { isAdmin } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import {
     getOpenSurvey,
     getSurveyById,
@@ -442,12 +442,6 @@ export async function submitSurvey(
 // Admin-only: aggregate stats and CSV export. Individual responses are never
 // exposed to ordinary users, and the export carries no user identifiers.
 // ---------------------------------------------------------------------------
-
-async function requireAdmin() {
-    if (!(await isAdmin())) {
-        throw new Error("Not authorized");
-    }
-}
 
 // A bare decline (no answers) is not a "start".
 const IS_SUBMITTED_EXPR = { $eq: ["$status", "submitted"] };
