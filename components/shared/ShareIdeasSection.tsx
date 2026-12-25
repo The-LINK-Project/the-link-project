@@ -1,8 +1,8 @@
 import React from "react";
 import { Button } from "../ui/button";
 import { Lightbulb } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 const ShareIdeasSection = () => {
     const t = useTranslations("shareideas");
@@ -22,12 +22,15 @@ const ShareIdeasSection = () => {
                 <h2 className="mb-8 text-balance font-heading text-4xl font-bold tracking-tight text-[#15301f] sm:text-5xl [&:lang(my)]:leading-[1.4]">
                     {t("makeBetter")}
                 </h2>
-                <Link href="/contact">
-                    <Button className="h-auto cursor-pointer gap-2 rounded-lg bg-ink px-8 py-4 text-base font-bold text-white shadow-[0_6px_0_#0e1611] transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-deep">
+                <Button
+                    asChild
+                    className="h-auto cursor-pointer gap-2 rounded-lg bg-ink px-8 py-4 text-base font-bold text-white shadow-[0_6px_0_#0e1611] transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-deep"
+                >
+                    <Link href="/contact">
                         <Lightbulb className="!h-5 !w-5" strokeWidth={2} />
                         {t("shareIdeas")}
-                    </Button>
-                </Link>
+                    </Link>
+                </Button>
             </div>
         </section>
     );

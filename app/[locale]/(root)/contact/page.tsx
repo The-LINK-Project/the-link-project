@@ -22,7 +22,7 @@ export default function ContactPage({ params }: { params: Promise<{ locale: stri
     const t = useTranslations("contactUs");
 
     return (
-        <div className="flex min-h-screen flex-col justify-center px-5 pt-20 font-body text-ink md:flex-row">
+        <div className="flex min-h-screen flex-col justify-center px-5 pb-10 pt-20 font-body text-ink md:flex-row">
             <div className="max-w-full md:w-1/2">
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-eyebrow">
                     {t("headerCall")}

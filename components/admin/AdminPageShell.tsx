@@ -179,15 +179,12 @@ export const AdminManagementCard = ({
             <CardContent className="pt-0 mt-auto">
                 <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                     <span className="text-xs text-slate-500">{stat}</span>
-                    <Link href={href}>
-                        <Button
-                            size="sm"
-                            className={`${colors.button} text-white`}
-                        >
+                    <Button asChild size="sm" className={`${colors.button} text-white`}>
+                        <Link href={href}>
                             {cta}
                             <ArrowRight className="h-4 w-4 ml-1.5" />
-                        </Button>
-                    </Link>
+                        </Link>
+                    </Button>
                 </div>
             </CardContent>
         </Card>
