@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk, Nunito_Sans } from "next/font/google";
+import {
+    Geist,
+    Noto_Sans_Bengali,
+    Noto_Sans_Myanmar,
+    Noto_Sans_Tamil,
+} from "next/font/google";
 import "./globals.css";
 import Header from "@/components/shared/Header";
 import { Analytics } from "@vercel/analytics/react";
@@ -11,18 +16,28 @@ import { notFound } from "next/navigation";
 import { LANGUAGE_TAGS, routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
 
-// Landing page typography: Schibsted Grotesk for display headings and
-// Nunito Sans for body copy, exposed as CSS variables and consumed via the
-// `font-heading` / `font-body` Tailwind utilities (see globals.css @theme).
-const schibstedGrotesk = Schibsted_Grotesk({
-    variable: "--font-schibsted",
-    subsets: ["latin"],
-    weight: ["600", "700", "800"],
+// The whole site is set in Geist (`font-sans` in globals.css). It has no Tamil,
+// Bengali or Burmese letters, so those come from the Noto Sans made for each.
+// They are not preloaded: a browser fetches one only when a page has its script.
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+
+const notoTamil = Noto_Sans_Tamil({
+    variable: "--font-noto-tamil",
+    subsets: ["tamil"],
+    preload: false,
 });
 
-const nunitoSans = Nunito_Sans({
-    variable: "--font-nunito",
-    subsets: ["latin"],
+const notoBengali = Noto_Sans_Bengali({
+    variable: "--font-noto-bengali",
+    subsets: ["bengali"],
+    preload: false,
+});
+
+const notoMyanmar = Noto_Sans_Myanmar({
+    variable: "--font-noto-myanmar",
+    subsets: ["myanmar"],
+    weight: ["400", "600", "700"],
+    preload: false,
 });
 
 export const metadata: Metadata = {
@@ -118,12 +133,15 @@ export default async function RootLayout({
             signInFallbackRedirectUrl="/dashboard"
             signUpFallbackRedirectUrl="/dashboard"
         >
-            <html lang={LANGUAGE_TAGS[locale]}>
+            <html
+                lang={LANGUAGE_TAGS[locale]}
+                className={`${geist.variable} ${notoTamil.variable} ${notoBengali.variable} ${notoMyanmar.variable}`}
+            >
                 {/* The container classes live on a wrapper div, NOT on body:
                     dialog scroll-locking injects margin/padding styles onto
                     body, which fights mx-auto and squishes the whole page */}
                 <body
-                    className={`${schibstedGrotesk.variable} ${nunitoSans.variable} antialiased`}
+                    className="antialiased"
                     suppressHydrationWarning={true}
                 >
                     <div className="container mx-auto max-w-7xl">

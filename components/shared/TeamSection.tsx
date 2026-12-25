@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import Tape from "./Tape";
 
 // Left to right in the group photo, and where each one stands across it (the
 // middle of their face, as a share of the photo's width). Names stay as the
@@ -15,7 +16,7 @@ const TEAM = [
 ];
 
 /** A strip of the same mint tape as the hero's wordmark, holding a print down. */
-const Tape = ({ className }: { className: string }) => (
+const TapeStrip = ({ className }: { className: string }) => (
     <span
         aria-hidden
         className={`absolute z-10 h-6 w-20 bg-primary/80 shadow-[0_2px_6px_rgba(30,39,35,0.14)] sm:h-8 sm:w-28 ${className}`}
@@ -35,17 +36,9 @@ const TeamSection = () => {
                     <div className="lg:pb-20">
                         {/* The tape behind the words echoes the hero's
                             wordmark, as the mobile app section's does. */}
-                        <h2 className="isolate max-w-xl text-balance font-heading text-[clamp(2.125rem,9vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-ink sm:text-[3.25rem] [&:lang(my)]:leading-[1.45]">
+                        <h2 className="isolate max-w-xl text-balance font-heading text-[clamp(2.125rem,9vw,2.75rem)] font-bold leading-[1.12] tracking-tight text-ink sm:text-[3.25rem] [&:lang(my)]:leading-[1.45]">
                             {t.rich("title", {
-                                tape: (chunks) => (
-                                    <span className="relative inline-block whitespace-nowrap">
-                                        <span
-                                            aria-hidden
-                                            className="absolute -left-2 -right-2 top-1/2 -z-10 h-[0.62em] -translate-y-1/2 -rotate-2 bg-primary shadow-[0_8px_16px_rgba(30,39,35,0.14)]"
-                                        />
-                                        {chunks}
-                                    </span>
-                                ),
+                                tape: (chunks) => <Tape>{chunks}</Tape>,
                             })}
                         </h2>
                         <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
@@ -70,7 +63,7 @@ const TeamSection = () => {
                         data-team-print="small"
                         className="relative z-20 hidden w-full max-w-[20rem] justify-self-end rotate-3 bg-white p-2.5 shadow-[0_22px_44px_-14px_rgba(30,39,35,0.42)] lg:-mb-16 lg:block"
                     >
-                        <Tape className="-top-4 left-1/2 -translate-x-1/2 -rotate-3" />
+                        <TapeStrip className="-top-4 left-1/2 -translate-x-1/2 -rotate-3" />
                         <Image
                             src="/assets/team/team-walking.webp"
                             alt={t("altWalking")}
@@ -88,9 +81,9 @@ const TeamSection = () => {
                     data-team-print="group"
                     className="relative mt-12 -rotate-1 bg-white p-2 shadow-[0_28px_56px_-18px_rgba(30,39,35,0.4)] sm:p-3 lg:mt-0"
                 >
-                    <Tape className="-left-3 -top-3 -rotate-[28deg] sm:-left-5" />
+                    <TapeStrip className="-left-3 -top-3 -rotate-[28deg] sm:-left-5" />
                     {/* Where the small print sits on this corner, it holds it down instead. */}
-                    <Tape className="-right-3 -top-3 rotate-[28deg] sm:-right-5 lg:hidden" />
+                    <TapeStrip className="-right-3 -top-3 rotate-[28deg] sm:-right-5 lg:hidden" />
                     <div className="relative">
                         <Image
                             src="/assets/team/team-group.webp"
