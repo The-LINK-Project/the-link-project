@@ -15,12 +15,15 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import {
+    asServerKeeps,
     emptyData,
+    keptDates,
     mergeProgress,
     readData,
     sameProgress,
     withLessonDone,
     withSpeakingDone,
+    type KeptDates,
     type Progress,
     type ProgressData,
     type SavedRun,
@@ -40,6 +43,8 @@ let onProgressChanged: (() => void) | null = null;
 let lastSeen: string | null = null;
 /** False while storage refuses writes; memory is then newer than what is stored. */
 let writable = true;
+/** Dates the server moved back from this device's fast clock (see keptDates). */
+let kept: KeptDates = {};
 
 function notify() {
     listeners.forEach((listener) => listener());
@@ -102,6 +107,7 @@ export function loadProgress(userId: string) {
     data = emptyData();
     lastSeen = null;
     writable = true;
+    kept = {};
     try {
         const stored = window.localStorage.getItem(keyFor(userId));
         lastSeen = stored;
@@ -118,6 +124,7 @@ export function unloadProgress() {
     owner = null;
     data = emptyData();
     lastSeen = null;
+    kept = {};
     notify();
 }
 
@@ -243,5 +250,14 @@ export function mergeRemoteProgress(remote: Progress): boolean {
     catchUp();
     const merged = mergeProgress(data.progress, remote);
     if (!sameProgress(merged, data.progress)) commit({ ...data, progress: merged });
-    return !sameProgress(merged, remote);
+    // A date the server moved back is one it has already. Counting it as news
+    // would send the same lessons on every sync, to be moved back to a new "now"
+    // every time, and today's practice would look done on the learner's phone.
+    return !sameProgress(asServerKeeps(merged, kept), remote);
+}
+
+/** Fold in the server's answer to a save of `sent`, noting any date it moved back. */
+export function acceptSavedProgress(sent: Progress, saved: Progress) {
+    kept = { ...kept, ...keptDates(sent, saved) };
+    mergeRemoteProgress(saved);
 }

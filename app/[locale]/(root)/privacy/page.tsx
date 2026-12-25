@@ -58,7 +58,7 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
                 Privacy Policy: The LINK Project app
             </h1>
             <p>
-                <strong>Effective date:</strong> 7 November 2026
+                <strong>Effective date:</strong> 21 December 2026
             </p>
             <p>
                 This privacy policy explains what information The LINK Project app
@@ -100,9 +100,12 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
                 the same email and password, and your profile is the same on both.
             </p>
             <p>
-                Your learning in the app is kept separately from the website. Lessons
-                you finish in the app are not shown on the website, and lessons you
-                finish on the website are not shown in the app.
+                Your lesson progress is shared between the app and the website. When
+                you finish a lesson, or the exercises in it, on one, the other shows
+                it too. If you stop in the middle of the exercises or a
+                conversation, your place stays on the device you were using. The
+                website has some lessons that are not in the app, so those show only
+                on the website.
             </p>
             <p>
                 Because it is one account, deleting your account in the app also
@@ -150,7 +153,8 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
             </ul>
             <p>
                 We keep your finished lessons on our server so you do not lose your
-                progress if you lose or change your phone.
+                progress if you lose or change your phone, and so the app and the
+                website show the same progress.
             </p>
             <p>
                 We <strong>do not</strong> keep your answers to exercises on our
@@ -309,8 +313,8 @@ export default function PrivacyPage({ params }: { params: Promise<{ locale: stri
 
             <H2>11. Where your information is stored</H2>
             <p>
-                Our team is in Singapore. Our database is stored in Singapore, and
-                our server runs in the United States. The companies above may also
+                Our team is in Singapore, and so are our database and our servers.
+                The companies above may also
                 store or process your information in other countries, including the
                 United States. Each of these companies has its own data protection terms. We choose
                 companies whose terms protect personal information to a standard

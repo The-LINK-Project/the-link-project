@@ -259,7 +259,7 @@ export const ASSUMPTION_GROUPS: Group[] = [
                 label: "App server plan",
                 options: PLAN_OPTIONS,
                 basis: "setting",
-                note: "Hobby today, in its own team, in Washington (iad1).",
+                note: "Hobby today, in its own team, in Singapore (sin1).",
             },
             {
                 kind: "number",
