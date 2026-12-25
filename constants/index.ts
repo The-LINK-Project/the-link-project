@@ -68,8 +68,3 @@ export const migrantsDayPhotos = [
     "/assets/events/migrants-day/photo-6.jpg",
     "/assets/events/migrants-day/photo-7.jpg",
 ];
-
-export const defaultConvoHistory = {
-    role: "User",
-    message: "Hello",
-};

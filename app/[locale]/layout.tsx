@@ -3,13 +3,7 @@ import { Schibsted_Grotesk, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/shared/Header";
 import { Analytics } from "@vercel/analytics/react";
-import {
-    ClerkProvider,
-    SignInButton,
-    SignedIn,
-    SignedOut,
-    UserButton,
-} from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/nextjs";
 import ChatbotLauncher from "@/components/chatbot/ChatbotLauncher";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -82,14 +76,7 @@ export function generateStaticParams() {
 const CLIENT_MESSAGE_NAMESPACES = [
     "nav",
     "errorPage",
-    "lesson",
-    "lessoninput",
-    "lessonmodal",
-    "lessonnotstarted",
     "contactUs",
-    "quizComplete",
-    "quizIncomplete",
-    "quizProgressBar",
     "lessons",
     "speaking",
     "ethics",

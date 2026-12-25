@@ -812,11 +812,6 @@ export const MILESTONES: Milestone[] = [
         body: "Gemini 3.8 Flash goes from $0.75 to $1.50 per million tokens in and $3.75 to $7.50 out; 3.8 Flash-Lite TTS from $6 to $12 per million audio tokens.",
     },
     {
-        date: "6 Jan 2027",
-        title: "OpenAI's lesson voice is removed",
-        body: "gpt-4o-mini-tts, used only by the unlinked legacy lessons, whose OpenAI key has had no credit since 4 November.",
-    },
-    {
         date: "Jan 2027",
         title: "Some MongoDB Atlas prices rise",
         body: "MongoDB says some prices increase between 1 January and 1 February 2027. The free M0 tier is not affected.",

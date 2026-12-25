@@ -12,7 +12,7 @@ import { ensureUserRow } from "@/lib/userSync";
 // be server actions, since actions are public endpoints and the webhook has
 // its own svix-signature auth.
 
-// Memoized per request via React cache(): repeated ensureUser()/getCurrentUser()
+// Memoized per request via React cache(): repeated ensureUser()
 // calls within a single render or server action resolve the user only once.
 // The work itself is in lib/userSync.ts, which takes the Clerk ID as an
 // argument: exported from here it would be a public endpoint making rows for
@@ -29,10 +29,6 @@ const resolveUser = cache(async () => {
 
 export async function ensureUser() {
     return resolveUser();
-}
-
-export async function getCurrentUser() {
-    return ensureUser();
 }
 
 export async function getAllUsers() {

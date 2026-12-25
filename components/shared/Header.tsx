@@ -7,7 +7,7 @@ import { navLinks } from "../../constants";
 import { Link } from "@/i18n/navigation";
 import { Button } from "../ui/button";
 import { UserButton, useAuth } from "@clerk/nextjs";
-import { SignedOut } from "@clerk/clerk-react";
+import { SignedOut } from "@clerk/nextjs";
 import LocaleSwitcher from "./LocaleSwitcher";
 import { HeaderMenu, headerMenuEntry } from "./HeaderMenu";
 import { useTranslations } from "next-intl";

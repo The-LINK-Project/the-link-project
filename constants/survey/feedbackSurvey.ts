@@ -95,15 +95,3 @@ export function getOpenSurveys(): SurveyDefinition[] {
 export function getSurveyQuestions(survey: SurveyDefinition): SurveyQuestion[] {
     return survey.sections.flatMap((section) => section.questions);
 }
-
-/** The section a question belongs to, for the heading above it. */
-export function getSectionForQuestion(
-    survey: SurveyDefinition,
-    questionId: string,
-): SurveySection | null {
-    return (
-        survey.sections.find((section) =>
-            section.questions.some((question) => question.id === questionId),
-        ) ?? null
-    );
-}

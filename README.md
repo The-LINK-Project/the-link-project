@@ -18,7 +18,6 @@ npm run dev                     # http://localhost:3000
 ```bash
 npm test                        # uses its own temporary database, never the real one
 npm run build
-npm run format
 ```
 
 ## What is where
@@ -27,9 +26,8 @@ npm run format
 |---|---|
 | `app/[locale]/(root)/` | The pages learners see: home, `dashboard`, `lessons`, `ethics`, surveys, `outreach` |
 | `app/[locale]/admin/` | The admin area. Who gets in is a list in `lib/config/admin.ts` |
-| `app/[locale]/(root)/legacy/` | The first version of the lessons and games. Nothing links to it |
 | `app/api/` | `tutor/turn` answers the speaking tutor; `webhook/clerk` hears about account changes |
-| `components/` | What pages are built from. `learn` and `speaking` are the current lessons; `lesson`, `quiz`, `games` and `results` belong to legacy |
+| `components/` | What pages are built from. `learn` holds the lessons and `speaking` the speaking tutor |
 | `lib/lessons/data/` | The lessons themselves. **Copied by hand to the app**, so change both |
 | `lib/speaking/` | The tutor. Also copied to and from the app's API |
 | `lib/progress/` | Which lessons a learner has finished |

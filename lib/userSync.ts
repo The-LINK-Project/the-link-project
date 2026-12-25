@@ -11,12 +11,12 @@ import { isClerkAPIResponseError } from "@clerk/nextjs/errors";
 
 import User from "@/lib/database/models/user.model";
 import DeletedUser from "@/lib/database/models/deletedUser.model";
-import LessonProgress from "@/lib/database/models/lessonProgress.model";
 import LearnerProgress from "@/lib/database/models/learnerProgress.model";
-import QuizResult from "@/lib/database/models/quizResult.model";
-import WordMatchResult from "@/lib/database/models/wordMatchResult.model";
-import PictureStoryResult from "@/lib/database/models/pictureStoryResult.model";
 import SurveyResponse from "@/lib/database/models/surveyResponse.model";
+
+// The first version of the lessons, quizzes and games is gone, but what people
+// did in it is still in the database, so deleting an account clears it too.
+const RETIRED_COLLECTIONS = ["lessonprogresses", "quizresults", "wordmatchresults", "picturestoryresults"];
 
 export type UserProfile = {
     email?: string;
@@ -295,10 +295,9 @@ export async function deleteUser(clerkId: string) {
         // Everything still linked to the user is theirs, unsent survey drafts
         // and declines included: only submitting hands answers over
         await Promise.all([
-            LessonProgress.deleteMany({ userId }),
-            QuizResult.deleteMany({ userId }),
-            WordMatchResult.deleteMany({ userId }),
-            PictureStoryResult.deleteMany({ userId }),
+            ...RETIRED_COLLECTIONS.map((name) =>
+                mongoose.connection.db!.collection(name).deleteMany({ userId }),
+            ),
             SurveyResponse.deleteMany({ userId }),
         ]);
 
@@ -309,7 +308,6 @@ export async function deleteUser(clerkId: string) {
         // revalidating "/" would purge the cache of every route in the app
         revalidatePath("/admin");
         revalidatePath("/admin/users");
-        revalidatePath("/admin/quiz");
         revalidatePath("/admin/surveys");
 
         return deletedUser ? JSON.parse(JSON.stringify(deletedUser)) : null;

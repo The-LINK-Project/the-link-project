@@ -2,11 +2,10 @@
 import { GoogleGenAI } from "@google/genai";
 import { checkRateLimit } from "../RateLimiter";
 import { auth } from "@clerk/nextjs/server";
-import { chatbotInstructions, promptPracticeInstructions } from "@/utils/conversation_config";
+import { chatbotInstructions, promptPracticeInstructions } from "@/lib/chat/prompts";
 
 // Module-level lazy singleton so requests reuse one client and its
-// keep-alive connection pool. Same key as the speaking tutor (GEMINI_KEY is
-// only for the older conversation lessons) and the same text model as those lessons.
+// keep-alive connection pool. Same key as the speaking tutor.
 let geminiClient: GoogleGenAI | null = null;
 const getGeminiClient = () =>
     (geminiClient ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY?.trim() }));

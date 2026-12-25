@@ -35,7 +35,6 @@ const signedInSections = new Set([
     "dashboard",
     "ethics",
     "homefgsurvey",
-    "legacy",
     "lessons",
     "mwcsurvey",
     "survey",
@@ -111,7 +110,7 @@ function route(req: NextRequest): Routed {
 
 // API routes and Next.js internals. Static assets are excluded by the matcher
 // below — never short-circuit on a bare "." here, since a dot can be injected
-// into any dynamic segment (e.g. /en/learn/1./quiz).
+// into any dynamic segment (e.g. /en/lessons/1.).
 const isInternalPath = (pathname: string) =>
     pathname.startsWith("/api/") || pathname.startsWith("/_next/") || pathname.startsWith("/_vercel/");
 

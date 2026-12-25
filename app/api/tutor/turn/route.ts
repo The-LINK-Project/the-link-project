@@ -31,7 +31,6 @@ const list = (value: string | undefined, fallback: string[]) => {
 let tutor: TutorModel | null = null;
 function getTutor(): TutorModel | null {
     // The mobile API's key, which carries the tutor's languages and billing.
-    // Not GEMINI_KEY: that one is for the older conversation lessons only.
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) return null;
     tutor ??= createGeminiTutor({

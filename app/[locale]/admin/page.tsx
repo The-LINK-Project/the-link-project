@@ -3,22 +3,12 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
-    BookOpen,
-    Brain,
     Users,
-    Gamepad2,
     ClipboardList,
     ArrowRight,
-    Timer,
-    Images,
     ScanFace,
 } from "lucide-react";
-import { getAllLessons } from "@/lib/actions/Lesson.actions";
-import { getAllQuizzes, getQuizResultStats } from "@/lib/actions/quiz.actions";
 import { getUserStats } from "@/lib/actions/user.actions";
-import { getLessonProgressStats } from "@/lib/actions/LessonProgress.actions";
-import { getWordMatchStats } from "@/lib/actions/wordMatch.actions";
-import { getPictureStoryStats } from "@/lib/actions/pictureStory.actions";
 import { getSurveyStats } from "@/lib/actions/survey.actions";
 import { getOpenSurveys } from "@/constants/survey/feedbackSurvey";
 import {
@@ -31,7 +21,7 @@ import {
 // prerendering would permanently bake the zero/empty fallbacks
 export const dynamic = "force-dynamic";
 
-// One bento panel per content domain. The whole panel is the link — no
+// One panel per part of the admin area. The whole panel is the link — no
 // buttons, no borders, just a soft color wash with the domain's live
 // analytics inline. Management and monitoring in a single surface.
 const DomainPanel = ({
@@ -141,64 +131,14 @@ const Meter = ({
     );
 };
 
-const GameLabel = ({
-    icon: Icon,
-    children,
-}: {
-    icon: React.ElementType;
-    children: React.ReactNode;
-}) => (
-    <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-3">
-        <Icon className="h-4 w-4 text-slate-400" />
-        {children}
-    </p>
-);
-
-const formatSeconds = (ms: number) =>
-    ms > 0 ? `${(ms / 1000).toFixed(1)}s` : "—";
-
 const AdminPage = async () => {
     const latestOpenSurvey = getOpenSurveys().at(-1) ?? null;
 
     try {
-        const [
-            lessons,
-            quizzes,
-            userStats,
-            lessonStats,
-            quizStats,
-            wordMatchStats,
-            pictureStoryStats,
-            surveyStats,
-        ] = await Promise.all([
-            getAllLessons().catch(() => []),
-            getAllQuizzes().catch(() => []),
+        const [userStats, surveyStats] = await Promise.all([
             getUserStats().catch(() => ({
                 totalUsers: 0,
                 newUsersThisWeek: 0,
-            })),
-            getLessonProgressStats().catch(() => ({
-                totalSessions: 0,
-                completedObjectives: 0,
-                completionRate: 0,
-            })),
-            getQuizResultStats().catch(() => ({
-                totalAttempts: 0,
-                averageScore: 0,
-                highPerformers: 0,
-                needSupport: 0,
-            })),
-            getWordMatchStats().catch(() => ({
-                totalRounds: 0,
-                totalPlays: 0,
-                averageScore: 0,
-                averageTimeMs: 0,
-                averageWrongAttempts: 0,
-            })),
-            getPictureStoryStats().catch(() => ({
-                totalSets: 0,
-                totalPlays: 0,
-                averageAccuracy: 0,
             })),
             // The newest open survey; /admin/surveys has every one of them
             latestOpenSurvey
@@ -220,118 +160,6 @@ const AdminPage = async () => {
                 }
             >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    {/* Row 1 — learning content */}
-                    <DomainPanel
-                        href="/admin/lessons"
-                        title="Lessons"
-                        tagline="Plans, objectives and difficulty"
-                        cta="Manage"
-                        icon={BookOpen}
-                        accent="emerald"
-                        className="lg:col-span-5"
-                    >
-                        <div className="flex flex-wrap gap-x-8 gap-y-3 mb-4">
-                            <BigStat value={lessons.length} label="live" />
-                            <BigStat
-                                value={lessonStats.totalSessions}
-                                label="sessions started"
-                            />
-                            <BigStat
-                                value={lessonStats.completedObjectives}
-                                label="objectives met"
-                            />
-                        </div>
-                        <Meter
-                            label="Lesson completion"
-                            value={lessonStats.completionRate}
-                            accent="emerald"
-                        />
-                    </DomainPanel>
-
-                    <DomainPanel
-                        href="/admin/quiz"
-                        title="Quizzes"
-                        tagline="Comprehension checks per lesson"
-                        cta="Manage"
-                        icon={Brain}
-                        accent="violet"
-                        className="lg:col-span-7"
-                    >
-                        <div className="flex flex-wrap items-end gap-x-8 gap-y-3 mb-4">
-                            <BigStat value={quizzes.length} label="quizzes" />
-                            <BigStat
-                                value={quizStats.totalAttempts}
-                                label="attempts"
-                            />
-                            <BigStat
-                                value={quizStats.highPerformers}
-                                label="scored 80%+"
-                            />
-                            <BigStat
-                                value={quizStats.needSupport}
-                                label="below 60%"
-                            />
-                        </div>
-                        <Meter
-                            label="Average score"
-                            value={quizStats.averageScore}
-                            accent="violet"
-                        />
-                    </DomainPanel>
-
-                    {/* Row 2 — games and feedback */}
-                    <DomainPanel
-                        href="/admin/games"
-                        title="Games"
-                        tagline="Self-paced mini-games"
-                        cta="Manage"
-                        icon={Gamepad2}
-                        accent="amber"
-                        className="lg:col-span-7"
-                    >
-                        <div className="grid sm:grid-cols-2 gap-x-10 gap-y-4">
-                            <div>
-                                <GameLabel icon={Timer}>Word Match</GameLabel>
-                                <div className="flex flex-wrap gap-x-6 gap-y-3">
-                                    <BigStat
-                                        value={wordMatchStats.totalPlays}
-                                        label={`plays · ${wordMatchStats.totalRounds} rounds`}
-                                    />
-                                    <BigStat
-                                        value={`${wordMatchStats.averageScore}%`}
-                                        label="avg score"
-                                    />
-                                    <BigStat
-                                        value={formatSeconds(
-                                            wordMatchStats.averageTimeMs,
-                                        )}
-                                        label={`avg time · ${wordMatchStats.averageWrongAttempts} misses`}
-                                    />
-                                </div>
-                            </div>
-                            <div>
-                                <GameLabel icon={Images}>
-                                    Picture Story
-                                </GameLabel>
-                                <div className="flex items-end gap-6">
-                                    <BigStat
-                                        value={pictureStoryStats.totalPlays}
-                                        label={`plays · ${pictureStoryStats.totalSets} sets`}
-                                    />
-                                    <div className="flex-1 min-w-[120px] pb-1">
-                                        <Meter
-                                            label="Accuracy"
-                                            value={
-                                                pictureStoryStats.averageAccuracy
-                                            }
-                                            accent="amber"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </DomainPanel>
-
                     <DomainPanel
                         href="/admin/surveys"
                         title="Surveys"
@@ -343,7 +171,7 @@ const AdminPage = async () => {
                         cta="View"
                         icon={ClipboardList}
                         accent="rose"
-                        className="lg:col-span-5"
+                        className="lg:col-span-7"
                     >
                         {surveyStats ? (
                             <>
@@ -375,7 +203,6 @@ const AdminPage = async () => {
                         )}
                     </DomainPanel>
 
-                    {/* Row 3 — a slim full-width band for accounts */}
                     <DomainPanel
                         href="/admin/users"
                         title="Users"
@@ -383,7 +210,7 @@ const AdminPage = async () => {
                         cta="View all"
                         icon={Users}
                         accent="blue"
-                        className="lg:col-span-12 lg:flex-row lg:items-center lg:gap-12 lg:[&>div:first-child]:mb-0"
+                        className="lg:col-span-5"
                     >
                         <div className="flex flex-wrap gap-x-10 gap-y-3">
                             <BigStat
@@ -394,7 +221,6 @@ const AdminPage = async () => {
                         </div>
                     </DomainPanel>
 
-                    {/* Row 4 — tools, in the same slim band */}
                     <DomainPanel
                         href="/admin/face-blur"
                         title="Face Blur"

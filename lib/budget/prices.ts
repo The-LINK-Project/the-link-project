@@ -117,18 +117,6 @@ export const GEMINI_TIERS = [
     },
 ] as const;
 
-/**
- * The Gemini project's own settings, read from AI Studio on 11 Dec 2026
- * (project "Ruhan Link Project Mobile", gen-lang-client-0959003458, Tier 1, Prepay).
- * The website and the app share its one key.
- */
-export const GEMINI_ACCOUNT = {
-    checked: "11 Dec 2026",
-    spendCapSgd: 10,
-    creditSgd: 26.51,
-    autoReload: false,
-} as const;
-
 /** Tier 1 limits for each voice model (3.8 Flash-Lite TTS and 3.8 Flash TTS), from AI Studio on 11 Dec 2026. */
 export const VOICE_LIMITS = { requestsPerDay: 100, requestsPerMinute: 10, models: 2 } as const;
 
