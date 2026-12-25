@@ -770,7 +770,7 @@ function GameHeading({ title, done = false, children }: { title: string; done?: 
             <div className="flex items-center gap-4">
                 <EthicsCoin done={done} />
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <h1 className="text-balance text-[26px] font-extrabold leading-8 text-lesson-ink">{title}</h1>
+                    <h1 className="text-balance text-[26px] font-extrabold leading-8 [&:lang(my)]:leading-[1.5] text-lesson-ink">{title}</h1>
                     <p className="text-[15px] font-bold leading-5" style={{ color: ETHICS_HUE.ink }}>
                         {t("title")}
                     </p>

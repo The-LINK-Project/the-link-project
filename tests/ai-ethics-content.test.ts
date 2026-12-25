@@ -116,4 +116,23 @@ describe("Ethics of AI content", () => {
         expect(ethicsScore(3)).toBe(70);
         expect(ethicsScore(50)).toBe(0);
     });
+
+    it("translates the instructions but keeps the English being practised", async () => {
+        const words = async (language: string): Promise<Record<string, string>> =>
+            (await import(`@/messages/${language}.json`)).default.ethics;
+        const placeholders = (value: string) => (value.match(/\{\w+\}/g) ?? []).sort();
+        const english = await words("en");
+        for (const language of ["bn", "ta", "bu", "fi", "in"]) {
+            const translated = await words(language);
+            expect(Object.keys(translated)).toEqual(Object.keys(english));
+            for (const key of Object.keys(english)) {
+                expect(placeholders(translated[key]), `${language} ${key}`).toEqual(placeholders(english[key]));
+            }
+            for (const key of ["good", "problem", "stemGood", "stemProblem"]) {
+                expect(translated[key]).toBe(english[key]);
+            }
+            expect(translated.dilemmaSay).toContain('"We chose this because …"');
+            expect(translated.introBody).toContain(`“${translated.start}”`);
+        }
+    });
 });
