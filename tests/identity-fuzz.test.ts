@@ -42,10 +42,12 @@ vi.mock("@clerk/nextjs/server", () => ({
                     throw new Error("Synthetic Clerk outage");
                 const current = clerk.users.get(id);
                 if (!current) {
-                    throw Object.assign(new Error("Not Found"), {
-                        clerkError: true,
+                    const { ClerkAPIResponseError } = await import(
+                        "@clerk/shared/error"
+                    );
+                    throw new ClerkAPIResponseError("Not Found", {
                         status: 404,
-                        errors: [],
+                        data: [],
                     });
                 }
                 // A real HTTP request may return a snapshot read before a
